@@ -19,6 +19,7 @@
         "url":{"type":"string","pattern":"^https://github.com/Embracethepain/Semiconductor_InitialDD/blob/"},
         "status":{"enum":["full","partial","excluded","failed","unsupported"]},
         "outputs":{"$ref":"#/$defs/list"},"topics":{"$ref":"#/$defs/list"},"duplicates":{"$ref":"#/$defs/list"},
+        "page_views":{"type":"integer","minimum":1,"maximum":12000},
         "records":{"type":["integer","null"],"minimum":0}
       }
     }}

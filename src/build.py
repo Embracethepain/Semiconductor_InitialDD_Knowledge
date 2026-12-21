@@ -23,6 +23,7 @@ from .policy import (
     Unsafe,
     commit_ok,
     encode,
+    extract_folder,
     fingerprint,
     implementation,
     path_ok,
@@ -160,6 +161,30 @@ def make_entry(p, data, commit, context):
                 ),
                 "Primary PDF text coverage lost",
             )
+        companion = CONFIG["visual_companions"].get(p)
+        if companion:
+            target = companion["evidence"]
+            if (
+                digest == companion["sha256"]
+                and lookup.get(target) == companion["evidence_sha256"]
+            ):
+                r.warnings.insert(0, companion["notice"])
+                r.partial = True
+                r.meta["verified_companion"] = {
+                    "path": target,
+                    "sha256": lookup[target],
+                }
+                r.companion_folder = extract_folder(
+                    {
+                        "path": target,
+                        "format": "md",
+                        "id": "s-" + sha(target.encode())[:24],
+                    }
+                )
+            else:
+                r.warn(
+                    "Visual cross-reference changed. Recheck original and companion before use."
+                )
         if p in sources:
             r.meta["register_reference"] = sources[p]
         if ext in ("csv", "psv", "xlsx"):
@@ -289,7 +314,7 @@ def validate(m, expected, old):
 def build(root, output, commit, expected, old=()):
     commit_ok(commit)
     require(
-        CONFIG["ocr"] == "manual-review" and CONFIG["zip"]["depth"] == 0,
+        CONFIG["ocr"] == "regional-chi_sim-eng" and CONFIG["zip"]["depth"] == 0,
         "Unsupported policy",
     )
     require(inventory(root) == expected, "Snapshot changed")

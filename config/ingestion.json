@@ -76,6 +76,14 @@
       }
     }
   },
+  "visual_companions": {
+    "05_Quality_Control/Gap_Review_v002_Reconciliation/DECISION_BRIEF.pdf": {
+      "sha256": "d1949665519ab8297ad1a80dee3e2df38f6e86c0e8a84ee4726ec48fb894b36d",
+      "evidence": "05_Quality_Control/Gap_Review_v002_Reconciliation/REVIEW.md",
+      "evidence_sha256": "3a9f3f9a1cbd4486c696c46a132309298a7fd97217730573765073296da8e5f9",
+      "notice": "Page 2 lost currency signs in the PDF. Do not infer the signs from the page image. Verify against the companion review, lines 75–81."
+    }
+  },
   "dataset": {
     "delimiters": {
       "csv": [
@@ -109,7 +117,7 @@
     "ratio": 300,
     "depth": 0
   },
-  "ocr": "manual-review",
+  "ocr": "regional-chi_sim-eng",
   "warn_page_chars": 50,
   "fatal": {
     "max_failed": 2,

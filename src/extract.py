@@ -24,6 +24,8 @@ class Result:
     warnings: list = field(default_factory=list)
     topics: list = field(default_factory=list)
     partial: bool = False
+    views: list = field(default_factory=list)
+    companion_folder: str = ""
 
     def warn(self, s):
         if s not in self.warnings:
@@ -97,7 +99,33 @@ def plaintext(data, fmt):
     text, enc = decode(data)
     r = Result("original lines", {"encoding": enc})
     if fmt == "html":
+        from .exhibits import embedded
+
         doc = BeautifulSoup(text, "html.parser")
+        r.method = "HTML blocks, tables and embedded JSON exhibits"
+        r.warn(
+            "Static text blocks and JSON data only. Scripts, filters and external content never run. Check interactive layout in the original."
+        )
+        embedded(doc, r)
+        r.meta["locator"] = (
+            "Script and block numbers start at 1. Embedded JSON array indices start at 0. A quoted path names the binding and nested JSON pointer."
+        )
+        for img in doc.find_all("img"):
+            if img.get("alt"):
+                img.replace_with("[image description] " + img["alt"])
+        for svg in doc.find_all("svg"):
+            r.units.append(
+                (
+                    "SVG labels",
+                    compact(
+                        [
+                            el.get_text(" ", strip=True)
+                            for el in svg.find_all(["title", "desc", "text"])
+                        ]
+                    ),
+                )
+            )
+
         for node in doc.find_all(
             [
                 "script",
@@ -125,11 +153,9 @@ def plaintext(data, fmt):
                     ]
                 )
             )
-        r.method = "static HTML text and table rows"
-        r.warn(
-            "Static text block numbers only. Scripts, graphics, dynamic content and layout omitted."
-        )
-        r.units = [(f"Block {n}", s) for n, s in enumerate(doc.stripped_strings, 1)]
+        r.units = [
+            (f"Block {n}", s) for n, s in enumerate(doc.stripped_strings, 1)
+        ] + r.units
         return r
     if fmt == "json":
         json.loads(text, parse_float=str, parse_int=str)
@@ -229,79 +255,10 @@ def inspect_zip(data, fmt, hashes):
 
 
 def pdf(data):
-    import pdfplumber
+    from .visual import add_pdf_evidence
 
-    r = Result("pdfplumber page text and ruled tables")
-    with pdfplumber.open(io.BytesIO(data)) as doc:
-        r.meta = {
-            k: str(v)
-            for k, v in doc.metadata.items()
-            if isinstance(v, (str, float, int))
-        }
-        r.meta["page_count"] = len(doc.pages)
-        if doc.doc.encryption:
-            r.warn("PDF encryption flags present. Check access and reuse restrictions.")
-        usable = 0
-        for i, page in enumerate(doc.pages, 1):
-            label = f"Page {i}"
-            try:
-                text = page.extract_text() or ""
-                if "\0" in text:
-                    r.warn(
-                        label
-                        + ": unreadable NUL glyphs marked [unreadable]. Review original."
-                    )
-                    text = text.replace("\0", "[unreadable]")
-                if text.strip():
-                    usable += 1
-                if (
-                    len(re.sub(r"\s", "", text)) < CONFIG["warn_page_chars"]
-                    or "(cid:" in text
-                ):
-                    r.warn(
-                        label
-                        + ": insufficient or uncertain text. Review original / OCR."
-                    )
-                if page.images or page.curves or page.rects or page.lines:
-                    r.warn(
-                        label
-                        + ": graphics or drawing objects. Check exhibits visually."
-                    )
-                if text and len(r.topics) < 5:
-                    r.topics.append(text.splitlines()[0][:120])
-                r.units.append((label, text))
-                for n, table in enumerate(page.find_tables(), 1):
-                    above = (
-                        page.crop(
-                            (
-                                page.bbox[0],
-                                max(page.bbox[1], table.bbox[1] - 45),
-                                page.bbox[2],
-                                table.bbox[1],
-                            )
-                        ).extract_text()
-                        if table.bbox[1] > page.bbox[1]
-                        else ""
-                    )
-                    r.units.append(
-                        (
-                            f"{label} table {n}",
-                            compact(
-                                {
-                                    "preceding_text_caption_candidate": above,
-                                    "rows_including_headers": table.extract(),
-                                }
-                            ),
-                        )
-                    )
-            except (ValueError, TypeError, IndexError, KeyError, OverflowError) as exc:
-                r.warn(f"{label}: verify missing text or tables ({type(exc).__name__})")
-            finally:
-                page.close()
-    r.meta["pages_with_text"] = usable
-    r.warn(
-        "Layout, reading order, charts and table boundaries require page verification."
-    )
+    r = Result("PDF text, aligned rows, ruled tables, rendered pages and regional OCR")
+    add_pdf_evidence(r, data, compact)
     return r
 
 
@@ -331,23 +288,69 @@ def powerpoint(data):
     from pptx.enum.shapes import MSO_SHAPE_TYPE
 
     deck = Presentation(io.BytesIO(data))
-    r = Result("python-pptx slide and chart cache", core(data))
+    r = Result(
+        "PowerPoint slide geometry, shape relationships and chart caches", core(data)
+    )
+    r.meta.update(
+        slides=len(deck.slides),
+        width_emu=deck.slide_width,
+        height_emu=deck.slide_height,
+        layout="Top-left x,y,width,height in English Metric Units. Shapes in stacking order, back to front. Group children use local coordinates. Reading order is a geometric suggestion.",
+        shapes=0,
+        tables=0,
+        charts=0,
+    )
 
     def shapes(items, label):
         for shape in items:
+            r.meta["shapes"] += 1
+            xml = ET.fromstring(shape.element.xml)
+            props = xml.find(".//{*}cNvPr")
+            preset = xml.find("./{*}spPr/{*}prstGeom")
+            fill = xml.find("./{*}spPr/{*}solidFill")
+            info = {
+                "id": shape.shape_id,
+                "name": shape.name,
+                "kind": str(shape.shape_type),
+                "xywh": [shape.left, shape.top, shape.width, shape.height],
+                "rotation": shape.rotation,
+            }
+            if props is not None:
+                for key in ("descr", "title"):
+                    if props.get(key):
+                        info[key] = props.get(key)
+            if preset is not None:
+                info["geometry"] = preset.get("prst")
+            if fill is not None and len(fill):
+                info["fill"] = [fill[0].tag.split("}")[-1], fill[0].get("val")]
+            for edge in ("stCxn", "endCxn", "headEnd", "tailEnd"):
+                node = xml.find(f".//{{*}}{edge}")
+                if node is not None:
+                    info[edge] = node.attrib
             if shape.shape_type == MSO_SHAPE_TYPE.GROUP:
-                yield from shapes(shape.shapes, label)
+                info["children"] = list(shapes(shape.shapes, label))
+                info["group_transform"] = {
+                    v.tag.split("}")[-1]: v.attrib
+                    for v in xml.findall("./{*}grpSpPr/{*}xfrm/*")
+                }
             elif shape.has_text_frame:
-                yield {
-                    "paragraphs": [
-                        {"level": p.level, "text": p.text}
-                        for p in shape.text_frame.paragraphs
-                    ]
-                }
+                info["paragraphs"] = [
+                    {"level": p.level, "text": p.text}
+                    for p in shape.text_frame.paragraphs
+                ]
             elif shape.has_table:
-                yield {
-                    "table": [[c.text for c in row.cells] for row in shape.table.rows]
-                }
+                r.meta["tables"] += 1
+                info["table"] = [
+                    [c.text for c in row.cells] for row in shape.table.rows
+                ]
+                info["column_widths"] = [col.width for col in shape.table.columns]
+                info["row_heights"] = [row.height for row in shape.table.rows]
+                info["merged"] = [
+                    [i, j, c.span_height, c.span_width]
+                    for i, row in enumerate(shape.table.rows)
+                    for j, c in enumerate(row.cells)
+                    if c.is_merge_origin
+                ]
             elif shape.has_chart:
                 xml = ET.fromstring(shape.chart._chartSpace.xml)
                 series = []
@@ -361,20 +364,38 @@ def powerpoint(data):
                                 for p in el.findall(".//{*}pt")
                             ] or [v.text for v in el.findall(".//{*}v")]
                     series.append(values)
-                yield {"chart_cache_unverified": series}
+                r.meta["charts"] += 1
+                info["chart_cache_unverified"] = series
+                info["chart_labels"] = [t.text for t in xml.findall(".//{*}t")]
+                info["chart_type"] = str(shape.chart.chart_type)
                 r.warn(
                     label
                     + ": cached chart data may be stale or missing. No embedded workbook opened."
                 )
-            else:
-                r.warn(label + ": visual object omitted")
+            elif shape.shape_type != MSO_SHAPE_TYPE.LINE:
+                r.warn(
+                    label
+                    + ": visual object pixels omitted. Check description and source."
+                )
+            yield info
 
     for n, slide in enumerate(deck.slides, 1):
         label = f"Slide {n}"
         title = slide.shapes.title
         title = title.text if title is not None else None
-        if title:
-            r.topics.append(title)
+        content = list(shapes(slide.shapes, label))
+        ordered = sorted(content, key=lambda o: (o["xywh"][1] or 0, o["xywh"][0] or 0))
+        lead = next(
+            (
+                p["text"]
+                for o in ordered
+                for p in o.get("paragraphs", [])
+                if p["text"].strip()
+            ),
+            None,
+        )
+        if title or lead:
+            r.topics.append(title or lead)
         notes = slide.notes_slide.notes_text_frame if slide.has_notes_slide else None
         r.units.append(
             (
@@ -382,7 +403,9 @@ def powerpoint(data):
                 compact(
                     {
                         "title": title,
-                        "content": list(shapes(slide.shapes, label)),
+                        "content": content,
+                        "suggested_top_to_bottom": [o["id"] for o in ordered],
+                        "first_text_candidate": lead if not title else None,
                         "notes": notes.text if notes is not None else None,
                     }
                 ),
@@ -397,6 +420,10 @@ def powerpoint(data):
 def excel(data):
     import posixpath
 
+    from .calculations import cross_check
+
+    rows = []
+
     from openpyxl import load_workbook
     from openpyxl.styles.numbers import is_date_format
     from openpyxl.utils.cell import coordinate_from_string
@@ -405,7 +432,7 @@ def excel(data):
         io.BytesIO(data), read_only=True, keep_links=False, data_only=False
     )
     r = Result(
-        "openpyxl metadata + exact OOXML cell tokens",
+        "OOXML cells, formula dependencies and independent cache comparison",
         {
             "sheets": [],
             "epoch": str(book.epoch),
@@ -448,6 +475,16 @@ def excel(data):
                     "state": item.get("state", "visible"),
                     "declared_range": dim.get("ref") if dim is not None else None,
                     "merged": [v.get("ref") for v in root.findall(".//{*}mergeCell")],
+                    "hidden_rows": [
+                        v.get("r")
+                        for v in root.findall(".//{*}row")
+                        if v.get("hidden") in ("1", "true")
+                    ],
+                    "hidden_columns": [
+                        [v.get("min"), v.get("max")]
+                        for v in root.findall(".//{*}col")
+                        if v.get("hidden") in ("1", "true")
+                    ],
                     "cells": 0,
                     "formulas": 0,
                     "missing_cache": 0,
@@ -511,22 +548,24 @@ def excel(data):
                         cells.append(entry)
                     if cells:
                         sheet["cells"] += len(cells)
-                        r.units.append(
-                            (
-                                f"{name}!{cells[0]['cell']}:{cells[-1]['cell']}",
-                                compact(cells),
-                            )
-                        )
+                        rows.append((name, cells))
                 if sheet["missing_cache"]:
                     r.warn(f"{name}: {sheet['missing_cache']} missing formula caches")
-                if sheet["formulas"]:
-                    r.warn(
-                        name + ": formulas unevaluated. Cached results may be stale."
-                    )
+        comparison = cross_check(r.meta["sheets"], rows, book.epoch)
+        r.meta["comparison"] = comparison
+        for reason, count in comparison["totals"].items():
+            if reason != "agrees":
+                r.warn(
+                    f"Formula comparison {reason} for {count} cells. Inspect individual cell checks."
+                )
+        for name, cells in rows:
+            r.units.append(
+                (f"{name}!{cells[0]['cell']}:{cells[-1]['cell']}", compact(cells))
+            )
     finally:
         book.close()
     r.warn(
-        "Headers remain in cell order. Verify units, hidden data and visuals. No recalculation or macro execution."
+        "Check headers, units, hidden data and visuals. Agreement with an independent formula engine cannot establish that inputs are current or correct."
     )
     return r
 
