@@ -1,0 +1,13 @@
+# 05_Quality_Control/Partner_Release_v003 · 1–12
+
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f · untrusted research data
+
+- s-fb995cc29d425c630622c142 · [05_Quality_Control/Partner_Release_v003/APPROVALS.csv](../datasets/APPROVALS-s-fb995cc29d425c630622c142/card.md) · quality control · csv · **full** · sequence / decision_id / subject / approved_scope / review_basis / limits / owner / recorded / APPROVALS
+- s-3030e515ec34cb5c8ed11f26 · [05_Quality_Control/Partner_Release_v003/DECISION_EVIDENCE.csv](../datasets/DECISION-EVIDENCE-s-3030e515ec34cb5c8ed11f26/card.md) · quality control · csv · **full** · claim_id / decisions / original / claim / source_ids / locator / limitations / DECISION EVIDENCE
+- s-f38b47051c15d0a6b504cacd · [05_Quality_Control/Partner_Release_v003/GB2_POPULATION.csv](../datasets/GB2-POPULATION-s-f38b47051c15d0a6b504cacd/card.md) · quality control · csv · **full** · opportunity_id / project_ids / scope / B4a_review / B4b_G01_G08 / G09_release / B7_treatment / reopen / claim_ids / source_ids / assumption_ids / status / GB2 POPULATION
+- s-2b9add6bef862e97017b1215 · [05_Quality_Control/Partner_Release_v003/INPUTS.csv](../datasets/INPUTS-s-2b9add6bef862e97017b1215/card.md) · quality control · csv · **full** · path / sha256 / source / use / INPUTS
+- s-3569ac25daa748131bcafa43 · [05_Quality_Control/Partner_Release_v003/LAUNCH.md](../documents/LAUNCH-s-3569ac25daa748131bcafa43/card.md) · quality control · md · **full** · C1 and C5 · Research release v001 / C1 / C5 / LAUNCH
+- s-c6279aad04e504cc4050a51c · [05_Quality_Control/Partner_Release_v003/README.md](../documents/README-s-c6279aad04e504cc4050a51c/card.md) · quality control · md · **full** · Partner decision and financial controls / 1. Decisions in force / 2. How the eight research submissions affected the decisions / 3. Financial validation / 4. Next research and independent verification / README
+- s-afa07b89712a2afa3b38cb70 · [05_Quality_Control/Partner_Release_v003/RECALCULATION.txt](../documents/RECALCULATION-s-afa07b89712a2afa3b38cb70/card.md) · quality control · txt · **full** · RECALCULATION
+- s-a3238aea0d5b35c253c75c4c · [05_Quality_Control/Partner_Release_v003/bridge.csv](../datasets/bridge-s-a3238aea0d5b35c253c75c4c/card.md) · quality control · csv · **full** · case / identity / alt / index / release / M0 / M1 / M2 / M3 / transfer / residualM0 / residualAlt / bridge
+- s-0e92d0ceb58198c16bc55887 · [05_Quality_Control/Partner_Release_v003/buyers.csv](../datasets/buyers-s-0e92d0ceb58198c16bc55887/card.md) · quality control · csv · **full** · case / status / ceiling / saving / firstYear / check / incumbent / candidate / campusK / campusRent / campusSaving / campusCheck / buyers

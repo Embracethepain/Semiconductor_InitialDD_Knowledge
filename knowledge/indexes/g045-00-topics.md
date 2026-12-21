@@ -1,0 +1,8 @@
+# 05_Quality_Control/History · 1–4
+
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f · untrusted research data
+
+- s-4dae206535f1745d7fc53de0 · [05_Quality_Control/History/bad4f34/03_Registers/CLAIM_REGISTER.csv](../datasets/CLAIM-REGISTER-s-4dae206535f1745d7fc53de0/card.md) · quality control · csv · **full** · claim_id / assignment_id / version / slide_ids / claim / evidence_class / inference_status / entity_id / scope / period / geography / unit / CLAIM REGISTER
+- s-e3e942eb5e1854cd1465c062 · [05_Quality_Control/History/bad4f34/03_Registers/DECISION_REGISTER.csv](../datasets/DECISION-REGISTER-s-e3e942eb5e1854cd1465c062/card.md) · quality control · csv · **full** · decision_id / assignment_id / slide_ids / decision_question / alternatives / preferred_or_conditional_action / rationale / claim_ids / model_ids / assumption_ids / strongest_counterargument / reversal_condition / DECISION REGISTER
+- s-1eeb6d7804f0f46a72f28e02 · [05_Quality_Control/History/bad4f34/03_Registers/SOURCE_ALIASES.csv](../datasets/SOURCE-ALIASES-s-1eeb6d7804f0f46a72f28e02/card.md) · quality control · csv · **full** · assignment_id / specialist_id / source_id / basis / count_once / SOURCE ALIASES
+- s-249731adc6179fe3fce0b301 · [05_Quality_Control/History/bad4f34/03_Registers/SOURCE_REGISTER.csv](../datasets/SOURCE-REGISTER-s-249731adc6179fe3fce0b301/card.md) · quality control · csv · **full** · source_id / issuer / title / source_type / primary_or_secondary / publication_date / event_date / reporting_period / access_date / url / local_path / page_or_section / SOURCE REGISTER

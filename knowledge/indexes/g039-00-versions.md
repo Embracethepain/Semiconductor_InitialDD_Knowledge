@@ -1,0 +1,13 @@
+# 04_Financial_Models/Controls_v003 · 1–9
+
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f · untrusted research data
+
+- s-de57db0b9373fc8dbef593b3 · [04_Financial_Models/Controls_v003/A7_E7.1_decision_tests_v002.csv](../datasets/A7-E7-1-decision-tests-v002-s-de57db0b9373fc8dbef593b3/card.md) · financial model · csv · **full** · v003 / v002 · Inferred family 04_Financial_Models/Controls_\{version\}/A7_E7.1_decision_tests_\{version\}.csv
+- s-f0a0a2d6f63a8d9135d14c41 · [04_Financial_Models/Controls_v003/A7_E7.2_finance_v002.csv](../datasets/A7-E7-2-finance-v002-s-f0a0a2d6f63a8d9135d14c41/card.md) · financial model · csv · **full** · v003 / v002 · Inferred family 04_Financial_Models/Controls_\{version\}/A7_E7.2_finance_\{version\}.csv
+- s-6be3496726a0a0dc50290f3b · [04_Financial_Models/Controls_v003/B1_E8.1_OSNR_v002.csv](../datasets/B1-E8-1-OSNR-v002-s-6be3496726a0a0dc50290f3b/card.md) · financial model · csv · **full** · v003 / v002 · Inferred family 04_Financial_Models/Controls_\{version\}/B1_E8.1_OSNR_\{version\}.csv
+- s-9303e793c9ca4074fa4018c2 · [04_Financial_Models/Controls_v003/B1_OSNR_v002.xlsx](../financial_models/B1-OSNR-v002-s-9303e793c9ca4074fa4018c2/card.md) · financial model · xlsx · **partial** · v003 / v002 · Inferred family 04_Financial_Models/Controls_\{version\}/B1_OSNR_\{version\}.xlsx
+- s-daacb67c98d66d10e8297cf6 · [04_Financial_Models/Controls_v003/B2_buyer_tests_v002.xlsx](../financial_models/B2-buyer-tests-v002-s-daacb67c98d66d10e8297cf6/card.md) · financial model · xlsx · **partial** · v003 / v002 · Inferred family 04_Financial_Models/Controls_\{version\}/B2_buyer_tests_\{version\}.xlsx
+- s-2bd766119aa9133904f82ed3 · 04_Financial_Models/Controls_v003/B4b_v002.py · executable code · py · **excluded** · v003 / v002 · Inferred family 04_Financial_Models/Controls_\{version\}/B4b_\{version\}.py
+- s-2d15f9073de3d478d8ebc2d2 · [04_Financial_Models/Controls_v003/B6_v003_B7_v002.xlsx](../financial_models/B6-v003-B7-v002-s-2d15f9073de3d478d8ebc2d2/card.md) · financial model · xlsx · **partial** · v003 / v003 / v002 · Inferred family 04_Financial_Models/Controls_\{version\}/B6_\{version\}_B7_\{version\}.xlsx
+- s-4d01e4c7078bc3fd8dde1a6c · [04_Financial_Models/Controls_v003/HANDOVER.md](../documents/HANDOVER-s-4d01e4c7078bc3fd8dde1a6c/card.md) · financial model · md · **full** · v003 · Inferred family 04_Financial_Models/Controls_\{version\}/HANDOVER.md
+- s-99e794deee0a455f7dfdf1d8 · [04_Financial_Models/Controls_v003/structural.csv](../datasets/structural-s-99e794deee0a455f7dfdf1d8/card.md) · financial model · csv · **full** · v003 · Inferred family 04_Financial_Models/Controls_\{version\}/structural.csv

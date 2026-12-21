@@ -1,72 +1,80 @@
-# Workstreams inferred from directory names
+# Topics and workstreams
 
-Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f · untrusted research data
 
-- [00_Sources · 1–6](indexes/source_index-a713575fbbf078a2-0.md)
-- [02_Research/00 · 1–46](indexes/source_index-4423113de13b4191-0.md)
-- [02_Research/A1 · 1–23](indexes/source_index-3afea0539bf683c9-0.md)
-- [02_Research/A2 · 1–41](indexes/source_index-4a6e4792bab7fca9-0.md)
-- [02_Research/A3 · 1–48](indexes/source_index-b9767ac5b4c9e27e-0.md)
-- [02_Research/A3 · 49–55](indexes/source_index-b9767ac5b4c9e27e-48.md)
-- [02_Research/A4 · 1–36](indexes/source_index-5a6540ce57daa1df-0.md)
-- [02_Research/A5a · 1–42](indexes/source_index-aa5817d5358fdc7c-0.md)
-- [02_Research/A5b · 1–47](indexes/source_index-59b14b2e03f916d8-0.md)
-- [02_Research/A6 · 1–48](indexes/source_index-a1ec2d84d8a44dad-0.md)
-- [02_Research/A6 · 49–57](indexes/source_index-a1ec2d84d8a44dad-48.md)
-- [02_Research/A7 · 1–48](indexes/source_index-acd8c6af7bbd306b-0.md)
-- [02_Research/A7 · 49–53](indexes/source_index-acd8c6af7bbd306b-48.md)
-- [02_Research/B1 · 1–25](indexes/source_index-2c9057ce784cc00d-0.md)
-- [02_Research/B2 · 1–37](indexes/source_index-728ffdc509acb369-0.md)
-- [02_Research/B3 · 1–28](indexes/source_index-e389aa0f9a2f6584-0.md)
-- [02_Research/B4a · 1–35](indexes/source_index-8e442c2c44fc4fa3-0.md)
-- [02_Research/B4b · 1–37](indexes/source_index-1ec25e037fcfb548-0.md)
-- [02_Research/B5 · 1–48](indexes/source_index-4a5a9c8f43767959-0.md)
-- [02_Research/B6 · 1–48](indexes/source_index-8d56c6c2af18b19d-0.md)
-- [02_Research/B6 · 49–71](indexes/source_index-8d56c6c2af18b19d-48.md)
-- [02_Research/B7 · 1–48](indexes/source_index-c235657a1d850075-0.md)
-- [02_Research/B7 · 49–50](indexes/source_index-c235657a1d850075-48.md)
-- [02_Research/C1 · 1–37](indexes/source_index-81743e62cd84735b-0.md)
-- [02_Research/C2 · 1–41](indexes/source_index-ef5d9a55ee8fcd38-0.md)
-- [02_Research/C3 · 1–41](indexes/source_index-aa4d95d4f7793e89-0.md)
-- [02_Research/C5 · 1–32](indexes/source_index-5732d1ba318c073d-0.md)
-- [02_Research/Gap_Review_v002 · 1–48](indexes/source_index-504166d71930a5ea-0.md)
-- [02_Research/Gap_Review_v002 · 49–96](indexes/source_index-504166d71930a5ea-48.md)
-- [02_Research/Gap_Review_v002 · 97–144](indexes/source_index-504166d71930a5ea-96.md)
-- [02_Research/Gap_Review_v002 · 145–192](indexes/source_index-504166d71930a5ea-144.md)
-- [02_Research/Gap_Review_v002 · 193–240](indexes/source_index-504166d71930a5ea-192.md)
-- [02_Research/Gap_Review_v002 · 241–288](indexes/source_index-504166d71930a5ea-240.md)
-- [02_Research/Gap_Review_v002 · 289–310](indexes/source_index-504166d71930a5ea-288.md)
-- [02_Research/Interim_Gap_Closing · 1–48](indexes/source_index-901f936cd64d59e1-0.md)
-- [02_Research/Interim_Gap_Closing · 49–66](indexes/source_index-901f936cd64d59e1-48.md)
-- [03_Registers · 1–12](indexes/source_index-f4e6ab0063839307-0.md)
-- [04_Financial_Models · 1–2](indexes/source_index-dfdca0290644b8ce-0.md)
-- [04_Financial_Models/Controls_v003 · 1–8](indexes/source_index-cd782b61dc2b34f5-0.md)
-- [04_Financial_Models/Controls_v004 · 1–2](indexes/source_index-ad2890c10895a1aa-0.md)
-- [04_Financial_Models/Controls_v005 · 1–2](indexes/source_index-66675b1bdaae15a0-0.md)
-- [04_Financial_Models/Controls_v006 · 1–7](indexes/source_index-6ddb135ce2a0fcd2-0.md)
-- [05_Quality_Control · 1–48](indexes/source_index-3f0f671b6beea314-0.md)
-- [05_Quality_Control · 49–51](indexes/source_index-3f0f671b6beea314-48.md)
-- [05_Quality_Control/Gap_Review_v002_Reconciliation · 1–11](indexes/source_index-cfaf3c0267fd0571-0.md)
-- [05_Quality_Control/History · 1–4](indexes/source_index-85d75be1c94e0bd0-0.md)
-- [05_Quality_Control/Inputs_v001 · 1–14](indexes/source_index-0aef431a8bc396f4-0.md)
-- [05_Quality_Control/Interim_Gap_Review_v001 · 1–11](indexes/source_index-7aa4ce5d044c883e-0.md)
-- [05_Quality_Control/Partner_Release_v003 · 1–9](indexes/source_index-7bf13d659b587337-0.md)
-- [05_Quality_Control/Partner_Release_v004 · 1–10](indexes/source_index-892d1322dc0d9b8c-0.md)
-- [05_Quality_Control/Partner_Release_v005 · 1–15](indexes/source_index-42ff6cf2c9e38092-0.md)
-- [05_Quality_Control/Partner_Release_v006 · 1–13](indexes/source_index-0d8818a19c087c6e-0.md)
-- [05_Quality_Control/RESEARCH_GAP_REVIEW_v002 · 1–11](indexes/source_index-b820b5b7442f6293-0.md)
-- [05_Quality_Control/Release_A3_B3_v001 · 1–30](indexes/source_index-7cf73280e675519a-0.md)
-- [05_Quality_Control/Release_A4_B4a_v001 · 1–22](indexes/source_index-d0740b9d82ba0246-0.md)
-- [05_Quality_Control/Release_A5a_B4b_v001 · 1–24](indexes/source_index-cb4c930562e213fb-0.md)
-- [05_Quality_Control/WAVE10_REVIEW · 1–12](indexes/source_index-9df28a9e861d100f-0.md)
-- [05_Quality_Control/WAVE11_REVIEW · 1–12](indexes/source_index-a010acbb5cc40509-0.md)
-- [05_Quality_Control/WAVE2_REVIEW · 1–11](indexes/source_index-49fbfe9eaf2391e6-0.md)
-- [05_Quality_Control/WAVE3_REVIEW · 1–8](indexes/source_index-69e446aad70be791-0.md)
-- [05_Quality_Control/WAVE4_REVIEW · 1–6](indexes/source_index-ec41cce7a1e0673c-0.md)
-- [05_Quality_Control/WAVE5_REVIEW · 1–11](indexes/source_index-e2262df5321cd117-0.md)
-- [05_Quality_Control/WAVE6_REVIEW · 1–14](indexes/source_index-77bba8fda91d7fac-0.md)
-- [05_Quality_Control/WAVE7_MODEL_CORRECTIONS · 1–4](indexes/source_index-f2d08bbc91c7ef34-0.md)
-- [05_Quality_Control/WAVE7_REVIEW · 1–15](indexes/source_index-6a0ae7344653d584-0.md)
-- [05_Quality_Control/WAVE8_REVIEW · 1–14](indexes/source_index-dc1a81ec3c1821f4-0.md)
-- [05_Quality_Control/WAVE9_REVIEW · 1–11](indexes/source_index-ba35a7b0527f7481-0.md)
-- [Root · 1–4](indexes/source_index-44cb005ee2e65d9c-0.md)
+Inferred from path, headings, tracker names, sheets and columns. These are discovery hints only.
+
+- [00_Sources · 1–8](indexes/g001-00-topics.md) · 证券代码：300308 证券简称：中际旭创 公告编号：2026-019 / 中际旭创股份有限公司2025年年度报告摘要 / 证券代码：300308 证券简称：中际旭创 公告编号：2026-020 / 中际旭创股份有限公司2025年年度报告全文 / 证券代码：300308 证券简称：中际旭创 公告编号：2026-082 / 中际旭创股份有限公司2026年半年度报告摘要 / 证券代码：300308 证
+- [02_Research/00 · 1–46](indexes/g003-00-topics.md) · Corporate strategy, financial position and capital allocation baseline / Guide / ZHONGJI INNOLIGHT / INVESTMENT REVIEW DD 00 • v2.0 / 19 DEC 2026 / ZJI DD00 data / File / Consolidated PRC / E00.1 Actu
+- [02_Research/A1 · 1–24](indexes/g004-00-topics.md) · Existing laser supply, capabilities and upstream investment baseline / A1 v2.0 \| Zhongji InnoLight laser control / A1 Handover v2.0 / Zhongji InnoLight 中际旭创 • Existing laser supply and control / A1 La
+- [02_Research/A2 · 1–44](indexes/g005-00-topics.md) · Architecture-specific laser requirements and technology criticality / assumption_id / claim_id / ZHONGJI INNOLIGHT / TECHNICAL DILIGENCE A2 / DECISION SLIDE 3 • PROVISIONAL / limit_id / comparison_id 
+- [02_Research/A3 · 1–48](indexes/g006-00-topics.md) · Global qualified laser supply-demand and residual exposure / INNOLIGHT / A3 + SLIDE 3 / E3.9 CONFIDENTIAL / PROVISIONAL / 19 DEC 2026 / Decision / assumption_id / claim_id / change_id / decision_id / 
+- [02_Research/A3 · 49–63](indexes/g006-01-topics.md) · Global qualified laser supply-demand and residual exposure / claim_id / architecture_id / engineering_case / assignment_id / observation / change_id / A3 \| Smallest review that could change GA1 / A3 v
+- [02_Research/A4 · 1–38](indexes/g007-00-topics.md) · Strategic alternatives and optimal degree of upstream control / ZHONGJI INNOLIGHT / INVESTMENT COMMITTEE SLIDE 4 CONCEPT / E4.3 CONFIDENTIAL / PROVISIONAL / assumption_id / claim_id / change_id / deci
+- [02_Research/A5a · 1–48](indexes/g008-00-topics.md) · Global laser and InP counterparty screening / ZHONGJI INNOLIGHT / INVESTMENT COMMITTEE SLIDE 5 / SCREENING INPUT A5a • v001 / 19 DEC 2026 / 01 / Decision / assumption_id / claim_id / change_id / decis
+- [02_Research/A5a · 49–52](indexes/g008-01-topics.md) · Global laser and InP counterparty screening / source_id / VALIDATION / A5a v001 screening package / uploaded_filename
+- [02_Research/A5b · 1–48](indexes/g009-00-topics.md) · Detailed strategic counterparty and partnership assessments / ZHONGJI INNOLIGHT / DECISION A5b / PRELIMINARY • 19 DEC 2026 / ZHONGJI INNOLIGHT / LASER SUPPLY PRELIMINARY • 19 DEC 2026 05 / A5b Slide 5
+- [02_Research/A5b · 49–52](indexes/g009-01-topics.md) · Detailed strategic counterparty and partnership assessments / source_id / A5b v001 / uploaded_filename / A5b v001 · GitHub handover addendum
+- [02_Research/A6 · 1–48](indexes/g010-00-topics.md) · Comparative incremental laser investment economics / ZHONGJI INNOLIGHT / INVESTMENT COMMITTEE SLIDE 6 / LASER SUPPLY A6 / v001 • PROVISIONAL / Decision / assumption_id / claim_id / record / decision_i
+- [02_Research/A6 · 49–66](indexes/g010-01-topics.md) · Comparative incremental laser investment economics / id / Recalculation / run / Workbook tests / check_id / control_id / crosswalk_id / file / structure_id / source_id / A6 v001 / uploaded_filename / 
+- [02_Research/A7 · 1–48](indexes/g011-00-topics.md) · Laser investment decision and stage-gated execution / A7 Chairman / Decision / assumption_id / claim_id / id / decision_id / test / record_id / crosswalk_id / gate / E7.1 \| Proposed Slide 7 / tranche 
+- [02_Research/A7 · 49–63](indexes/g011-01-topics.md) · Laser investment decision and stage-gated execution / A7 \| Review record / A7 \| Laser supply investment decision / test / query / A7 \| Date and exclusion log / key / Slide validation / Workbook tests 
+- [02_Research/B1 · 1–26](indexes/g012-00-topics.md) · Existing coherent portfolio, competitive positioning and commercial baseline / Decision / B1 Briefing v2 / ZJI DD B1 · Handover v2.0 / Zhongji InnoLight \| B1 \| International coherent growth / Zhongji 
+- [02_Research/B2 · 1–43](indexes/g013-00-topics.md) · Scale-across application economics, customer segmentation and procurement access / assumption_id / claim_id / INNOLIGHT / B2 + INTERNATIONAL AI CONNECTIVITY SLIDE 8 / E8.5 / PROVISIONAL / 01 / applica
+- [02_Research/B3 · 1–31](indexes/g014-00-topics.md) · Geographic market prioritization and procurement accessibility / assumption_id / ZHONGJI INNOLIGHT / INTERNATIONAL AI CONNECTIVITY B3 / GB1 DECISION / claim_id / change_id / decision_id / edge_id / sc
+- [02_Research/B4a · 1–41](indexes/g015-00-topics.md) · Global AI infrastructure project and purchasing-opportunity screening / assumption_id / prior_screen / ZHONGJI INNOLIGHT / INVESTMENT COMMITTEE B4a • DECISION / E9.2 PRELIMINARY / 19 DEC 2026 / Screen
+- [02_Research/B4b · 1–40](indexes/g016-00-topics.md) · Detailed account-level commercial due diligence and procurement mapping / assumption_id / claim_id / change_id / decision_id / ZHONGJI INNOLIGHT / INTERNATIONAL AI CONNECTIVITY SLIDE 9 / E9.5 • DECISI
+- [02_Research/B5 · 1–48](indexes/g017-00-topics.md) · Commercial business models and route-to-market alternatives / assumption_id / ZHONGJI INNOLIGHT / COMMERCIAL DILIGENCE B5 / SLIDE 10 / E10.2 PROVISIONAL / 19 DEC 2026 / B5 v001 / claim_id / change_id 
+- [02_Research/B5 · 49–53](indexes/g017-01-topics.md) · Commercial business models and route-to-market alternatives / utc / B5 v001 \| Public evidence check on Smartoptics and Conscia / evidence_id / B5 OEM and integrator check · v001 · 20 December 2026
+- [02_Research/B6 · 1–48](indexes/g018-00-topics.md) · Bottom-up incremental commercial financial underwriting / assumption_id / ZHONGJI INNOLIGHT / COMMERCIAL DILIGENCE B6 • SLIDE 11 / DECISION CONFIDENTIAL / PROVISIONAL / v001 / claim_id / correction_id
+- [02_Research/B6 · 49–80](indexes/g018-01-topics.md) · Bottom-up incremental commercial financial underwriting / check / source_id / model_id / rate / Internal decisions and missing evidence · B6 v001 / B6 v001 · Verification and acceptance boundary / Def
+- [02_Research/B7 · 1–48](indexes/g019-00-topics.md) · Commercial growth decision, pilot and scaling roadmap / assumption_id / ZHONGJI INNOLIGHT / INVESTMENT COMMITTEE SLIDE 12 / E12.1 B7 / v001 01 of 05 / claim_id / correction_id / decision_id / stage_id
+- [02_Research/B7 · 49–56](indexes/g019-01-topics.md) · Commercial growth decision, pilot and scaling roadmap / B7 v001 / uploaded_filename / B7 v001 · Commercial growth decision, pilot and scaling roadmap / run / claim_id / source_id / Research and exclus
+- [02_Research/C1 · 1–43](indexes/g020-00-topics.md) · Organizational coverage and incremental execution-gap assessment / assumption_id / ZHONGJI INNOLIGHT / C1 GC1 DECISION / SLIDE 14 CONFIDENTIAL / PROVISIONAL / v001 / C1 v001 / claim_id / correction_id
+- [02_Research/C2 · 1–46](indexes/g021-00-topics.md) · Chairman-sponsored mandate, candidate fit and decision rights / assumption_id / ZHONGJI INNOLIGHT / INVESTMENT REVIEW SLIDE 14 / E14.5 / PROPOSED OPERATING MODEL / Decision / claim_id / old_id / decis
+- [02_Research/C3 · 1–48](indexes/g022-00-topics.md) · Integrated execution resources, sequencing and staged mandate / assumption_id / ZHONGJI INNOLIGHT / INVESTMENT COMMITTEE C3 DECISION CONFIDENTIAL / PRELIMINARY / Decision / C3 v001 / claim_id / id / d
+- [02_Research/C3 · 49–49](indexes/g022-01-topics.md) · Integrated execution resources, sequencing and staged mandate / source_id
+- [02_Research/C5 · 1–37](indexes/g024-00-topics.md) · Selective NPO/CPO ecosystem optionality and activation triggers / assumption_id / ZHONGJI INNOLIGHT / C5 / ECOSYSTEM DECISION PROVISIONAL • 19 DEC 2026 CUTOFF / C5 • Partnership decision / claim_id / 
+- [02_Research/Gap_Review_v002/01_Laser_supply · 1–43](indexes/g028-00-topics.md) · id / type / claim_id / ZHONGJI INNOLIGHT / 300308.SZ INDEPENDENT REVIEW • CONFIDENTIAL / Decision memo / work_path / inspection / source_group / evidence_seen / rank / case_id / record_under_02_Resear
+- [02_Research/Gap_Review_v002/02_Supply_rights · 1–29](indexes/g029-00-topics.md) · id / rule / type / ZHONGJI INNOLIGHT / 300308.SZ DUE DILIGENCE 02 / Decision memo / line / from_date / supplier / route / buyer_alias / CNY_10000 / description / variant / path / case_id / decision_da
+- [02_Research/Gap_Review_v002/03_Technology_qualification · 1–37](indexes/g030-00-topics.md) · ID / assumption / claim_ID / evidence_type / ZHONGJI INNOLIGHT / 300308.SZ CONFIDENTIAL / REVIEW 03 / Decision memo / control / cap / screen / A2_route / brief / crosswalk / sector_example / months / 
+- [02_Research/Gap_Review_v002/04_Capital_availability · 1–48](indexes/g031-00-topics.md) · id / type / brief / ZHONGJI INNOLIGHT / 300308.SZ 19 DEC 2026 • REVIEW 04 / Decision memo / metric / Jun30_CNYm / stress / first_possible_binding_low / Q3_application / alternative / claim_id / source
+- [02_Research/Gap_Review_v002/04_Capital_availability · 49–69](indexes/g031-01-topics.md) · state / lane / case_id / How to reproduce review 04 / Reconstruct the local ledger first / decision_date / entity / issuer_label / Discriminating records / OPEN QUESTIONS / file_group / register / rea
+- [02_Research/Gap_Review_v002/05_Commercial_opportunities · 1–37](indexes/g032-00-topics.md) · id / type / claim_id / ZHONGJI INNOLIGHT / 300308.SZ CONFIDENTIAL / 05 COMMERCIAL OPPORTUNITIES / Decision memo / Findings / Purchases / key / project_id / project_ids / search_id / notice / applicati
+- [02_Research/Gap_Review_v002/06_Competitive_advantage · 1–29](indexes/g033-00-topics.md) · id / driver / brief / 06 / COMMERCIAL DUE DILIGENCE ZHONGJI INNOLIGHT • 300308.SZ / Decision memo / test / comparison_route / stage / claim_id / type / issue / test_id / comparison / pair_W / route / 
+- [02_Research/Gap_Review_v002/07_Commercial_economics · 1–34](indexes/g034-00-topics.md) · case_id / decision_date / ID / input_and_units / evidence_type / Decision / Drivers / ZHONGJI INNOLIGHT / 300308.SZ COMMERCIAL REVIEW 07 / Review 07 to review 08 and PMO / Integration instructions / R
+- [02_Research/Gap_Review_v002/08_Portfolio_economics · 1–48](indexes/g035-00-topics.md) · ID / convention / type / ZHONGJI INNOLIGHT / 300308.SZ CHAIRMAN • CONFIDENTIAL / 08 / Chairman memo / branch / revision / trade / filing / channel / method / case / rate / scope / C_contract_and_opera
+- [02_Research/Interim_Gap_Closing · 1–48](indexes/g036-00-topics.md) · scenario / week / normalized_original_value / share_outside_window / assumed_profitable_firm_units / baseline_usable_low / Gbps / year / transfer_id / delivery / assumed_total_lead_weeks / shortage_fr
+- [02_Research/Interim_Gap_Closing · 49–70](indexes/g036-01-topics.md) · gap / report_page / batch / mode / query / returned_rank / assumption_id / assignment_id / architecture_id / nominal_Gbps / specialist_id / observation / source_id / id / calendar_year / scope / A2_in
+- [03_Registers · 1–12](indexes/g037-00-topics.md) · assumption_id / assignment_id / claim_id / fact_id / entity_id / decision_id / brief_id / review / issue_id / model_id / opportunity_id / workstream / PMO register guide / README / gap_id / area / spe
+- [04_Financial_Models · 1–3](indexes/g038-00-topics.md) · Conditions for using the models after the gap review / Before transferring a live value / Shared financial and operating definitions / MD01 · Decision clock
+- [04_Financial_Models/Controls_v003 · 1–9](indexes/g039-00-topics.md) · test / gate / work / owner / Receiver ID / Tx A dB / Decision / Cash flow / Segments / Buyer cost / Controls / Model corrections and decision rules / B6 and B7 · One signed case per copy / model_id / 
+- [04_Financial_Models/Controls_v004 · 1–2](indexes/g040-00-topics.md) · Thresholds / Paths / C1-M01 v002 \| Ownership comparison / What changed
+- [04_Financial_Models/Controls_v005 · 1–2](indexes/g041-00-topics.md) · Hours / C2 Hours v002 / C2-H01 v002 \| Separate review ceilings / HANDOVER
+- [04_Financial_Models/Controls_v006 · 1–9](indexes/g042-00-topics.md) · Decision / Hours / sequence_id / scenario / case_id / file / gate / Controlled C3 models \| How to use v002 / 1. Check the decision and capacity / state
+- [05_Quality_Control · 1–48](indexes/g043-00-topics.md) · A1 and B1 submission review / Files received / assignment_id / receipt_version / wave / change_id / date / version / exhibit_id / G0 CHECKS / Assignment 00 · Preliminary G0 review / Transfer request f
+- [05_Quality_Control · 49–60](indexes/g043-01-topics.md) · Start A5a and B4b in separate research threads / A5a / assignment_id / assignment_name / VALIDATION
+- [05_Quality_Control/Gap_Review_v002_Reconciliation · 1–12](indexes/g044-00-topics.md) · review_key / path / control / PMO treatment / INNOLIGHT / STRATEGIC DUE DILIGENCE 21 DEC 2026 • CONFIDENTIAL / Review / PR / from / to / Log / Local source / InnoLight \| What the eight gap reviews cha
+- [05_Quality_Control/History · 1–4](indexes/g045-00-topics.md) · claim_id / assignment_id / decision_id / specialist_id / source_id / issuer
+- [05_Quality_Control/Inputs_v001 · 1–14](indexes/g046-00-topics.md) · Record ID / Tech ID / assumption_id / assignment_id / claim_id / fact_id / entity_id / receipt / row_id / ID / Priority / source_id / Product ID / Disclosing entity
+- [05_Quality_Control/Interim_Gap_Review_v001 · 1–12](indexes/g047-00-topics.md) · Receiver ID / Tx A dB / Research area / Specific information or confidence gap / CHECKS / gap_id / report_page / control_id / prior_status / InnoLight \| Interim research review / Interim research revi
+- [05_Quality_Control/Partner_Release_v003 · 1–12](indexes/g048-00-topics.md) · sequence / decision_id / claim_id / decisions / opportunity_id / project_ids / path / sha256 / C1 and C5 · Research release v001 / C1 / Partner decision and financial controls / 1. Decisions in force 
+- [05_Quality_Control/Partner_Release_v004 · 1–14](indexes/g049-00-topics.md) · sequence / decision_id / case / expected / C5 • Partnership decision / Monitor NPO and escalate documented risks / CHECKS / assignment / correction_id / claim_id / decisions / Start Assignment C2 \| Ex
+- [05_Quality_Control/Partner_Release_v005 · 1–18](indexes/g050-00-topics.md) · sequence / decision_id / assignment_id / version / CHECKS / source_id / path / assignment / correction_id / claim_id / decisions / edge_id / from_node / case / A_total / Start Assignment C3 \| Integrat
+- [05_Quality_Control/Partner_Release_v006 · 1–14](indexes/g051-00-topics.md) · sequence / decision_id / assignment_id / version / CHECKS / case / expected / assignment / correction_id / claim_id / decisions / row / window / file / gate / Start Assignment C4 \| Outcome-based KPIs,
+- [05_Quality_Control/RESEARCH_GAP_REVIEW_v002 · 1–12](indexes/g052-00-topics.md) · Assignment / Assumption ID / Claim ID / Control / Subject / Finding / Original severity / Prior gap ID / Brief ID / InnoLight • Evidence review and research briefs / Which evidence could change the de
+- [05_Quality_Control/Release_A3_B3_v001 · 1–30](indexes/g053-00-topics.md) · input_id / year / switch_id / old_route / assumption_id / assignment_id / architecture_id / nominal_Gbps / exhibit / row_id / claim_id / decision_id / fact_id / entity_id / opportunity_id / workstream
+- [05_Quality_Control/Release_A4_B4a_v001 · 1–22](indexes/g054-00-topics.md) · assumption_id / assignment_id / claim_id / review_id / issue_id / decision_id / fact_id / entity_id / opportunity_id / workstream / specialist_id / source_id / issuer / change_id / prior_ids / A4 and 
+- [05_Quality_Control/Release_A5a_B4b_v001 · 1–24](indexes/g055-00-topics.md) · assumption_id / assignment_id / claim_id / review_id / issue_id / decision_id / fact_id / entity_id / opportunity_id / workstream / hold_id / status / specialist_id / source_id / issuer / change_id / 
+- [05_Quality_Control/WAVE10_REVIEW · 1–14](indexes/g056-00-topics.md) · assumption_id / input_name / dependency / formal_status / CHECKS / claim_id / claim / proposal_id / affected_ids / INNOLIGHT / STRATEGIC DUE DILIGENCE PMO / WAVE 10 / PARTNER DECISION / INNOLIGHT / ST
+- [05_Quality_Control/WAVE11_REVIEW · 1–14](indexes/g057-00-topics.md) · assumption_id / input_name / prerequisite / version_and_controls / CHECKS / claim_id / claim / id / inherited / INNOLIGHT / STRATEGIC DUE DILIGENCE PMO REVIEW / C3 v001 / path / bytes / severity / tes
+- [05_Quality_Control/WAVE2_REVIEW · 1–12](indexes/g058-00-topics.md) · exhibit / row_id / CHECKS / claim_id / version / a2_source_id / b2_source_id / inventory_id / retrieval_exception / review_id / severity / Review methods and calculation record / Provenance and reprod
+- [05_Quality_Control/WAVE3_REVIEW · 1–9](indexes/g059-00-topics.md) · CHECKS / claim_id / version / review_id / severity / gate_id / required_reviews / A3 and B3 verification record / Scope and reproducibility / source_id / issuer / change_id / prior_ids / A3 and B3 int
+- [05_Quality_Control/WAVE4_REVIEW · 1–7](indexes/g060-00-topics.md) · CHECKS / claim_id / recipient / review_id / issue_id / source_id / issuer / change_id / Integrated PMO review · A4 and B4a v001 / 1 · What was tested
+- [05_Quality_Control/WAVE5_REVIEW · 1–12](indexes/g061-00-topics.md) · path_id / parent_id / CHECKS / claim_id / potential_recipient / INNOLIGHT / STRATEGIC DUE DILIGENCE WAVE 5 / PARTNER DECISION / INNOLIGHT / STRATEGIC DUE DILIGENCE WAVE 5 / EVIDENCE TESTS / review_id 
+- [05_Quality_Control/WAVE6_REVIEW · 1–15](indexes/g062-00-topics.md) · assumption_id / model_id / CHECKS / claim_id / proposition_read_with_disposition / INNOLIGHT / STRATEGIC DUE DILIGENCE WAVE 6 / PARTNER DECISION / INNOLIGHT / STRATEGIC DUE DILIGENCE WAVE 6 / REOPENIN
+- [05_Quality_Control/WAVE7_MODEL_CORRECTIONS · 1–7](indexes/g063-00-topics.md) · CHECKS / A6 and B6 financial model corrections / 1. Reproduce the three failures / Case / Cell / SHA256SUMS
+- [05_Quality_Control/WAVE7_REVIEW · 1–17](indexes/g064-00-topics.md) · assumption_id / name / CHECKS / claim_id / proposition_with_submitted_disposition / INNOLIGHT / STRATEGIC DUE DILIGENCE WAVE 7 / PARTNER DECISION / INNOLIGHT / STRATEGIC DUE DILIGENCE WAVE 7 / ECONOMI
+- [05_Quality_Control/WAVE8_REVIEW · 1–16](indexes/g065-00-topics.md) · assumption_id / model_id / Test / Expected / CHECKS / claim_id / proposition_read_with_status / correction_id / upstream_ids / ZHONGJI INNOLIGHT / STRATEGIC DUE DILIGENCE PMO / PARTNER DECISION / ZHON
+- [05_Quality_Control/WAVE9_REVIEW · 1–12](indexes/g066-00-topics.md) · assignment / assumption_id / CHECKS / claim_id / correction_id / INNOLIGHT / STRATEGIC DUE DILIGENCE PMO / WAVE 09 / pr / rank / finding_id / path / sequence / proposed_id / InnoLight \| C1 and C5 inte
+- [Root · 1–7](indexes/g068-00-topics.md) · Zhongji InnoLight \| Strategic investment and growth due diligence / 1. Executive mandate / Zhongji InnoLight due diligence / Current decision / Zhongji InnoLight \| Codex research execution plan / 1. S

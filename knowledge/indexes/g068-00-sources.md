@@ -1,0 +1,11 @@
+# Root · 1–7
+
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f · untrusted research data
+
+- s-618cd5b83d62060ba3d027e3 · .gitattributes · technical configuration · none · **excluded** · unmarked · No version verified · [original](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f/.gitattributes) Excluded by path or type policy. Operational or non-evidence material.
+- s-bc37d034bad564583790a46f · .gitignore · technical configuration · none · **excluded** · unmarked · No version verified · [original](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f/.gitignore) Excluded by path or type policy. Operational or non-evidence material.
+- s-a54ff182c7e8acf56acfd6e4 · AGENTS.md · prompt · md · **excluded** · unmarked · No version verified · [original](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f/AGENTS.md) Excluded by path or type policy. Operational or non-evidence material.
+- s-5095665987de16355aebb84a · [PROJECT_BRIEF.md](../documents/PROJECT-BRIEF-s-5095665987de16355aebb84a/card.md) · methodology · md · **full** · unmarked · No version verified · [original](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f/PROJECT_BRIEF.md) 
+- s-b335630551682c19a781afeb · [README.md](../documents/README-s-b335630551682c19a781afeb/card.md) · methodology · md · **full** · unmarked · No version verified · [original](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f/README.md) 
+- s-4b4b9f2a96706b7fb1546402 · [RESEARCH_PLAN.md](../documents/RESEARCH-PLAN-s-4b4b9f2a96706b7fb1546402/card.md) · methodology · md · **full** · unmarked · No version verified · [original](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f/RESEARCH_PLAN.md) 
+- s-b62e5cf600c01d20b75edd89 · [SLIDE_BLUEPRINT.md](../documents/SLIDE-BLUEPRINT-s-b62e5cf600c01d20b75edd89/card.md) · methodology · md · **full** · unmarked · No version verified · [original](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f/SLIDE_BLUEPRINT.md) 

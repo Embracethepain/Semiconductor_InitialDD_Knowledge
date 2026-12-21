@@ -1,0 +1,18 @@
+# 05_Quality_Control/Partner_Release_v004 · 1–14
+
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f · untrusted research data
+
+- s-d55444dbf1dc344a9020f608 · [05_Quality_Control/Partner_Release_v004/APPROVALS.csv](../datasets/APPROVALS-s-d55444dbf1dc344a9020f608/card.md) · quality control · csv · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/APPROVALS.csv
+- s-7113e51c821f190e419b28bd · [05_Quality_Control/Partner_Release_v004/C1_TESTS.csv](../datasets/C1-TESTS-s-7113e51c821f190e419b28bd/card.md) · quality control · csv · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/C1_TESTS.csv
+- s-715c9058f87d3194d637c219 · [05_Quality_Control/Partner_Release_v004/C5_review_v002.html](../documents/C5-review-v002-s-715c9058f87d3194d637c219/card.md) · quality control · html · **partial** · v004 / v002 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/C5_review_\{version\}.html
+- s-e862666ebc438dc9d912ed43 · [05_Quality_Control/Partner_Release_v004/CHECKS.txt](../documents/CHECKS-s-e862666ebc438dc9d912ed43/card.md) · quality control · txt · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/CHECKS.txt
+- s-d38bcd1171a00c9e5f1a3aa3 · [05_Quality_Control/Partner_Release_v004/CORRECTIONS.csv](../datasets/CORRECTIONS-s-d38bcd1171a00c9e5f1a3aa3/card.md) · quality control · csv · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/CORRECTIONS.csv
+- s-a7d9f2143896584bbee3eae2 · [05_Quality_Control/Partner_Release_v004/DECISION_EVIDENCE.csv](../datasets/DECISION-EVIDENCE-s-a7d9f2143896584bbee3eae2/card.md) · quality control · csv · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/DECISION_EVIDENCE.csv
+- s-ed94af09958c406b5d8f8255 · [05_Quality_Control/Partner_Release_v004/LAUNCH.md](../documents/LAUNCH-s-ed94af09958c406b5d8f8255/card.md) · quality control · md · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/LAUNCH.md
+- s-6851a0339d08ef576284769d · [05_Quality_Control/Partner_Release_v004/README.md](../documents/README-s-6851a0339d08ef576284769d/card.md) · quality control · md · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/README.md
+- s-69dfd5d1e201638b7fc4a17c · [05_Quality_Control/Partner_Release_v004/RELIANCE.csv](../datasets/RELIANCE-s-69dfd5d1e201638b7fc4a17c/card.md) · quality control · csv · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/RELIANCE.csv
+- s-93a954e3afcc4ea2ac8cbad8 · [05_Quality_Control/Partner_Release_v004/REMEDIATION.csv](../datasets/REMEDIATION-s-93a954e3afcc4ea2ac8cbad8/card.md) · quality control · csv · **full** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/REMEDIATION.csv
+- s-a6e7a8b4de45d6b0bb667c5a · 05_Quality_Control/Partner_Release_v004/build.mjs · executable code · mjs · **excluded** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/build.mjs
+- s-7f7e83ef1cea5db36fb24d7c · 05_Quality_Control/Partner_Release_v004/replay.sh · executable code · sh · **excluded** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/replay.sh
+- s-3dfb0159bf5c6aa88091f0b6 · 05_Quality_Control/Partner_Release_v004/test_c5.mjs · executable code · mjs · **excluded** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/test_c5.mjs
+- s-a247a40a2aafaca25e8cadfc · 05_Quality_Control/Partner_Release_v004/verify.py · executable code · py · **excluded** · v004 · Inferred family 05_Quality_Control/Partner_Release_\{version\}/verify.py

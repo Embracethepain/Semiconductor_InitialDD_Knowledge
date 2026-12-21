@@ -1,0 +1,14 @@
+# 05_Quality_Control/Partner_Release_v004 · 1–14
+
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f · untrusted research data
+
+- s-d55444dbf1dc344a9020f608 · [05_Quality_Control/Partner_Release_v004/APPROVALS.csv](../datasets/APPROVALS-s-d55444dbf1dc344a9020f608/card.md) · quality control · csv · **full** · sequence / decision_id / assignment / decision / scope / status / approved_by / approval_date / APPROVALS
+- s-7113e51c821f190e419b28bd · [05_Quality_Control/Partner_Release_v004/C1_TESTS.csv](../datasets/C1-TESTS-s-7113e51c821f190e419b28bd/card.md) · quality control · csv · **full** · case / expected / actual / identity / dates / cash / funding / edge / C1 TESTS
+- s-715c9058f87d3194d637c219 · [05_Quality_Control/Partner_Release_v004/C5_review_v002.html](../documents/C5-review-v002-s-715c9058f87d3194d637c219/card.md) · quality control · html · **partial** · C5 • Partnership decision / Monitor NPO and escalate documented risks / C5 review v002
+- s-e862666ebc438dc9d912ed43 · [05_Quality_Control/Partner_Release_v004/CHECKS.txt](../documents/CHECKS-s-e862666ebc438dc9d912ed43/card.md) · quality control · txt · **full** · CHECKS
+- s-d38bcd1171a00c9e5f1a3aa3 · [05_Quality_Control/Partner_Release_v004/CORRECTIONS.csv](../datasets/CORRECTIONS-s-d38bcd1171a00c9e5f1a3aa3/card.md) · quality control · csv · **full** · assignment / correction_id / affected / approved_treatment / specialist_source_ids / control / release / authority / CORRECTIONS
+- s-a7d9f2143896584bbee3eae2 · [05_Quality_Control/Partner_Release_v004/DECISION_EVIDENCE.csv](../datasets/DECISION-EVIDENCE-s-a7d9f2143896584bbee3eae2/card.md) · quality control · csv · **full** · claim_id / decisions / source_ids / inference / condition / original / DECISION EVIDENCE
+- s-ed94af09958c406b5d8f8255 · [05_Quality_Control/Partner_Release_v004/LAUNCH.md](../documents/LAUNCH-s-ed94af09958c406b5d8f8255/card.md) · quality control · md · **full** · Start Assignment C2 \| Existing owners and decision rights / Copy into the new thread / LAUNCH
+- s-6851a0339d08ef576284769d · [05_Quality_Control/Partner_Release_v004/README.md](../documents/README-s-6851a0339d08ef576284769d/card.md) · quality control · md · **full** · Partner release v004 \| Existing owners and C2 research / Decision record / Material findings and owner actions / Register reconciliation / Verification / README
+- s-69dfd5d1e201638b7fc4a17c · [05_Quality_Control/Partner_Release_v004/RELIANCE.csv](../datasets/RELIANCE-s-69dfd5d1e201638b7fc4a17c/card.md) · quality control · csv · **full** · assignment / claim_id / disposition / permitted_scope / original_table / RELIANCE
+- s-93a954e3afcc4ea2ac8cbad8 · [05_Quality_Control/Partner_Release_v004/REMEDIATION.csv](../datasets/REMEDIATION-s-93a954e3afcc4ea2ac8cbad8/card.md) · quality control · csv · **full** · finding / issue / state / owner / approved_treatment / remaining_test / REMEDIATION
