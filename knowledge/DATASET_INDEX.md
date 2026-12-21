@@ -1,6 +1,6 @@
 # Datasets and models
 
-Embracethepain/Semiconductor_InitialDD @ 125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd
+Embracethepain/Semiconductor_InitialDD @ 46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f
 
 - [02_Research/00 · 1–46](indexes/dataset_index-4423113de13b4191-0.md)
 - [02_Research/A1 · 1–23](indexes/dataset_index-3afea0539bf683c9-0.md)
@@ -26,6 +26,7 @@ Embracethepain/Semiconductor_InitialDD @ 125d1aa86b692ecd636f79d2c6b03e8a4b8ecaf
 - [02_Research/B7 · 49–50](indexes/dataset_index-c235657a1d850075-48.md)
 - [02_Research/C1 · 1–37](indexes/dataset_index-81743e62cd84735b-0.md)
 - [02_Research/C2 · 1–41](indexes/dataset_index-ef5d9a55ee8fcd38-0.md)
+- [02_Research/C3 · 1–41](indexes/dataset_index-aa4d95d4f7793e89-0.md)
 - [02_Research/C5 · 1–32](indexes/dataset_index-5732d1ba318c073d-0.md)
 - [02_Research/Gap_Review_v002 · 1–48](indexes/dataset_index-504166d71930a5ea-0.md)
 - [02_Research/Gap_Review_v002 · 49–96](indexes/dataset_index-504166d71930a5ea-48.md)
@@ -40,7 +41,9 @@ Embracethepain/Semiconductor_InitialDD @ 125d1aa86b692ecd636f79d2c6b03e8a4b8ecaf
 - [04_Financial_Models/Controls_v003 · 1–8](indexes/dataset_index-cd782b61dc2b34f5-0.md)
 - [04_Financial_Models/Controls_v004 · 1–2](indexes/dataset_index-ad2890c10895a1aa-0.md)
 - [04_Financial_Models/Controls_v005 · 1–2](indexes/dataset_index-66675b1bdaae15a0-0.md)
+- [04_Financial_Models/Controls_v006 · 1–7](indexes/dataset_index-6ddb135ce2a0fcd2-0.md)
 - [05_Quality_Control · 1–48](indexes/dataset_index-3f0f671b6beea314-0.md)
+- [05_Quality_Control · 49–51](indexes/dataset_index-3f0f671b6beea314-48.md)
 - [05_Quality_Control/Gap_Review_v002_Reconciliation · 1–11](indexes/dataset_index-cfaf3c0267fd0571-0.md)
 - [05_Quality_Control/History · 1–4](indexes/dataset_index-85d75be1c94e0bd0-0.md)
 - [05_Quality_Control/Inputs_v001 · 1–14](indexes/dataset_index-0aef431a8bc396f4-0.md)
@@ -48,11 +51,13 @@ Embracethepain/Semiconductor_InitialDD @ 125d1aa86b692ecd636f79d2c6b03e8a4b8ecaf
 - [05_Quality_Control/Partner_Release_v003 · 1–9](indexes/dataset_index-7bf13d659b587337-0.md)
 - [05_Quality_Control/Partner_Release_v004 · 1–10](indexes/dataset_index-892d1322dc0d9b8c-0.md)
 - [05_Quality_Control/Partner_Release_v005 · 1–15](indexes/dataset_index-42ff6cf2c9e38092-0.md)
+- [05_Quality_Control/Partner_Release_v006 · 1–13](indexes/dataset_index-0d8818a19c087c6e-0.md)
 - [05_Quality_Control/RESEARCH_GAP_REVIEW_v002 · 1–11](indexes/dataset_index-b820b5b7442f6293-0.md)
 - [05_Quality_Control/Release_A3_B3_v001 · 1–30](indexes/dataset_index-7cf73280e675519a-0.md)
 - [05_Quality_Control/Release_A4_B4a_v001 · 1–22](indexes/dataset_index-d0740b9d82ba0246-0.md)
 - [05_Quality_Control/Release_A5a_B4b_v001 · 1–24](indexes/dataset_index-cb4c930562e213fb-0.md)
 - [05_Quality_Control/WAVE10_REVIEW · 1–12](indexes/dataset_index-9df28a9e861d100f-0.md)
+- [05_Quality_Control/WAVE11_REVIEW · 1–12](indexes/dataset_index-a010acbb5cc40509-0.md)
 - [05_Quality_Control/WAVE2_REVIEW · 1–11](indexes/dataset_index-49fbfe9eaf2391e6-0.md)
 - [05_Quality_Control/WAVE3_REVIEW · 1–8](indexes/dataset_index-69e446aad70be791-0.md)
 - [05_Quality_Control/WAVE4_REVIEW · 1–6](indexes/dataset_index-ec41cce7a1e0673c-0.md)
