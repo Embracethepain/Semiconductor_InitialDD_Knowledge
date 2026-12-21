@@ -1,0 +1,23 @@
+# 02_Research/B1 · 1–25
+
+Embracethepain/Semiconductor_InitialDD @ 125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd
+
+Open the original to verify evidence. Partial items require manual checks.
+
+- s-c685286ea42677ec00fec3cc · [02_Research/B1/v001/repository/B1_Baseline_v2.xlsx](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/B1_Baseline_v2.xlsx) · partial
+- s-851a4f798b46383ca0bf01e2 · [02_Research/B1/v001/repository/data/Baseline.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/Baseline.csv) · full · 25 data records
+- s-aea14ad23b8c43f372e98fdb · [02_Research/B1/v001/repository/data/Claims.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/Claims.csv) · full · 61 data records
+- s-4ae0e2ed473fa3aa9497052d · [02_Research/B1/v001/repository/data/E8.1 Entities.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.1%20Entities.csv) · full · 7 data records
+- s-bb0d747ca733911438f3699e · [02_Research/B1/v001/repository/data/E8.1 OSNR.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.1%20OSNR.csv) · full · 7 data records
+- s-6851b9a075291e4769c27a0d · [02_Research/B1/v001/repository/data/E8.1 Products.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.1%20Products.csv) · full · 44 data records
+- s-abc484ea49aea89088496a63 · [02_Research/B1/v001/repository/data/E8.1 Stages.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.1%20Stages.csv) · full · 13 data records
+- s-4f8044221f6d9e5e850f74ff · [02_Research/B1/v001/repository/data/E8.1 Supply.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.1%20Supply.csv) · full · 9 data records
+- s-b7ec36fce680efdf6a5f6cd0 · [02_Research/B1/v001/repository/data/E8.1 Tests.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.1%20Tests.csv) · full · 8 data records
+- s-26ec9eb9723e7542087860eb · [02_Research/B1/v001/repository/data/E8.2 Coverage.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.2%20Coverage.csv) · full · 9 data records
+- s-c8bb3f53337bfece97c26952 · [02_Research/B1/v001/repository/data/E8.2 Demand.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.2%20Demand.csv) · full · 9 data records
+- s-8ef5670d09edc7dbcae9ab92 · [02_Research/B1/v001/repository/data/E8.2 Relationships.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.2%20Relationships.csv) · full · 24 data records
+- s-81d6f336d89d602e6caf91de · [02_Research/B1/v001/repository/data/E8.2 Timeline.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.2%20Timeline.csv) · full · 24 data records
+- s-08bd3b572f4eccda4b6a0d42 · [02_Research/B1/v001/repository/data/E8.3 Fit.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/E8.3%20Fit.csv) · full · 8 data records
+- s-0bbb5fcb88989c4ec63f284f · [02_Research/B1/v001/repository/data/Handover.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/Handover.csv) · full · 15 data records
+- s-726b08b2dee41fdf9242ae2d · [02_Research/B1/v001/repository/data/Model keys.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/Model%20keys.csv) · full · 16 data records
+- s-6de5e1a353b0b65164986455 · [02_Research/B1/v001/repository/data/Sources.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/B1/v001/repository/data/Sources.csv) · full · 86 data records

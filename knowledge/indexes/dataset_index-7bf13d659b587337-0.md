@@ -1,0 +1,12 @@
+# 05_Quality_Control/Partner_Release_v003 · 1–9
+
+Embracethepain/Semiconductor_InitialDD @ 125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd
+
+Open the original to verify evidence. Partial items require manual checks.
+
+- s-fb995cc29d425c630622c142 · [05_Quality_Control/Partner_Release_v003/APPROVALS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/05_Quality_Control/Partner_Release_v003/APPROVALS.csv) · full · 17 data records
+- s-3030e515ec34cb5c8ed11f26 · [05_Quality_Control/Partner_Release_v003/DECISION_EVIDENCE.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/05_Quality_Control/Partner_Release_v003/DECISION_EVIDENCE.csv) · full · 24 data records
+- s-f38b47051c15d0a6b504cacd · [05_Quality_Control/Partner_Release_v003/GB2_POPULATION.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/05_Quality_Control/Partner_Release_v003/GB2_POPULATION.csv) · full · 45 data records
+- s-2b9add6bef862e97017b1215 · [05_Quality_Control/Partner_Release_v003/INPUTS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/05_Quality_Control/Partner_Release_v003/INPUTS.csv) · full · 184 data records
+- s-a3238aea0d5b35c253c75c4c · [05_Quality_Control/Partner_Release_v003/bridge.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/05_Quality_Control/Partner_Release_v003/bridge.csv) · full · 40 data records
+- s-0e92d0ceb58198c16bc55887 · [05_Quality_Control/Partner_Release_v003/buyers.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/05_Quality_Control/Partner_Release_v003/buyers.csv) · full · 17 data records

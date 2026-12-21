@@ -1,0 +1,30 @@
+# 02_Research/C1 · 1–37
+
+Embracethepain/Semiconductor_InitialDD @ 125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd
+
+Open the original to verify evidence. Partial items require manual checks.
+
+- s-6f2fde6133d3c2666bffad6f · [02_Research/C1/v001/ASSUMPTIONS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/ASSUMPTIONS.csv) · full · 15 data records
+- s-cd279a5642fae12edb71a3e9 · [02_Research/C1/v001/CLAIMS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/CLAIMS.csv) · full · 33 data records
+- s-ff8ed42bd5d2522d52ab90dc · [02_Research/C1/v001/CORRECTIONS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/CORRECTIONS.csv) · full · 8 data records
+- s-3da69c03e4a14a094afa1054 · [02_Research/C1/v001/DECISIONS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/DECISIONS.csv) · full · 1 data records
+- s-15be3dacd48f4e3d1300905f · [02_Research/C1/v001/EXHIBITS/E14.1_data.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.1_data.csv) · full · 21 data records
+- s-1d3f72cd91004a2201e536b7 · [02_Research/C1/v001/EXHIBITS/E14.1_functions.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.1_functions.csv) · full · 15 data records
+- s-5c31862f361050e02e51b387 · [02_Research/C1/v001/EXHIBITS/E14.1_hours.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.1_hours.csv) · full · 17 data records
+- s-797d8920c66c6c169c1a3449 · [02_Research/C1/v001/EXHIBITS/E14.2_branches.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.2_branches.csv) · full · 6 data records
+- s-1df1a398dd271d72fcdf23b0 · [02_Research/C1/v001/EXHIBITS/E14.2_data.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.2_data.csv) · full · 5 data records
+- s-b0603af168979ed721402570 · [02_Research/C1/v001/EXHIBITS/E14.2_hypotheses.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.2_hypotheses.csv) · full · 5 data records
+- s-9da9371a2089a8577b8007d4 · [02_Research/C1/v001/EXHIBITS/E14.3_annual.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.3_annual.csv) · full · 124 data records
+- s-744fc29e8e96acbb2c60583a · [02_Research/C1/v001/EXHIBITS/E14.3_mechanisms.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.3_mechanisms.csv) · full · 6 data records
+- s-c87ab4b21b7f2eb49049dae2 · [02_Research/C1/v001/EXHIBITS/E14.3_questions.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.3_questions.csv) · full · 15 data records
+- s-9d8202a28920487ac6839ed1 · [02_Research/C1/v001/EXHIBITS/E14.3_ratios.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.3_ratios.csv) · full · 16 data records
+- s-40c3d31ae6032f847138bdf3 · [02_Research/C1/v001/EXHIBITS/E14.3_roster.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.3_roster.csv) · full · 3 data records
+- s-ce1fd3cf06fe02c01f529aa0 · [02_Research/C1/v001/EXHIBITS/E14.3_states.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.3_states.csv) · full · 63 data records
+- s-2bd0280f23bc46ccb39d1541 · [02_Research/C1/v001/EXHIBITS/E14.3_thresholds.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/E14.3_thresholds.csv) · full · 4 data records
+- s-0f84cfc719f763471ab2e1df · [02_Research/C1/v001/EXHIBITS/SLIDE_INPUTS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/EXHIBITS/SLIDE_INPUTS.csv) · full · 6 data records
+- s-2bb9c45ce623654a61ccbb09 · [02_Research/C1/v001/INPUTS.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/INPUTS.csv) · full · 64 data records
+- s-04b6840320f2b36bea831ebf · [02_Research/C1/v001/MANIFEST.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/MANIFEST.csv) · full · 38 data records
+- s-a946d8abba91adc22f39d65d · [02_Research/C1/v001/MODELS/C1_Thresholds.xlsx](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/MODELS/C1_Thresholds.xlsx) · partial
+- s-4bf238c85769ccac9280249f · [02_Research/C1/v001/SOURCES.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/SOURCES.csv) · full · 60 data records
+- s-88d9d34d70f9394270feae02 · [02_Research/C1/v001/review/HyperResearch.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/review/HyperResearch.csv) · full · 33 data records
+- s-72e435485ec63414b62e0c7d · [02_Research/C1/v001/review/retrieval.csv](https://github.com/Embracethepain/Semiconductor_InitialDD/blob/125d1aa86b692ecd636f79d2c6b03e8a4b8ecafd/02_Research/C1/v001/review/retrieval.csv) · full · 19 data records
