@@ -1,5 +1,39 @@
 # Acceptance record
 
+## Visual evidence and calculation checks in 2.1
+
+[PR #5](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/pull/5) added rendered page references, bilingual figure OCR, independent spreadsheet comparisons, slide layout and embedded HTML data. [Document checks](../knowledge/indexes/readability.md) describes the current snapshot. The following acceptance record applies to [source 46fd87a](https://github.com/Embracethepain/Semiconductor_InitialDD/tree/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f).
+
+### Local acceptance
+
+- All 47 tests passed. The cases include an image-only PDF, corrupted page images, missing warning and catalog links, stale formula caches, unsafe expressions, connectors and flat exhibit labels. Actionlint, Ruff and formatting checks passed.
+- Two clean network-isolated builds with the final configuration produced identical archives with SHA-256 `2d319a9f4c196a9e37a026b59ef6a7e0ef01b5cd463152a769bbfbb1bb5a2701`. Both passed independent host verification. A separate destination rehearsal preserved unrelated content and a repeat publication created no commit.
+- The independent record audit checked the original text, 91,862 data rows and 17,590 internal links. Sixteen datasets have headers only. Source and topic indexes led to all 1,644 cards, 1,188 data routes and 1,477 version routes. Each numbered part linked back to a source and card.
+- A separate comparison with the Office files checked all 388 PowerPoint text runs, 131 slide objects and 18,197 formula expressions and original caches. Of those formulas, 8,014 reference another sheet. The independent engine matched every saved result under the numeric tolerance and type rules in [Engineering](ENGINEERING.md). It did not assess the financial assumptions.
+- The six interactive HTML viewers yielded 2,412 items across data and metadata. Independent comparison of the main embedded datasets checked 2,395 items including grouped table and field metadata. Paths can refer to duplicate copies. No viewer scripts ran.
+- All 721 PDF pages have text and rendered page views. The reader detected 1,877 candidate ruled tables. OCR recovered text from 29 of 33 image regions. Four regions without recognized text were product photos. Of the 33 regions, 25 reported a mean confidence below 70. This diagnostic is not an accuracy estimate. Check chart values against the page image and the source. Four short Chinese disclosure sections have little text and substantial white space.
+- Page 2 of the reconciliation decision brief has five unreadable characters before currency figures. The page view also omits those signs. The [affected extract](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/documents/DECISION-BRIEF-s-bcccd41754666ca85476aa9c/part-0002.md) keeps the missing glyphs marked and links to the [companion review](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/documents/REVIEW-s-4fd24de3a772d0fccef96d02/part-0001.md), lines 75–81. The link depends on both source hashes. Use the review to establish the signs.
+
+### Hosted acceptance
+
+The [first validation](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50874818912) stopped on the runner’s anonymous API quota and skipped publication. A [fresh validation](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50874956004) passed with no uploaded artifacts and no changes to main. The [publication run](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50875528819) verified the public source anonymously and completed both jobs. [Commit 762a673](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/commit/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0) changed only the managed knowledge folder.
+
+A fresh fetch verified the checksums of the complete published tree against the local archive. The 5,879 files included 1,644 source cards, 3,216 numbered parts and 721 page images. All 1,869 source paths were accounted for. The published inventory classified 1,516 as full, 128 as partial, 225 as operational or technical exclusions, zero as failed and zero as unsupported. The partial set comprised 46 PDFs, 36 workbooks, four slide decks, 11 HTML files and 31 ZIP inventories. This conservative classification preserves limitations even when a document has extensive coverage.
+
+A separate test read 29 distinct paths through the destination GitHub API using the published commit. It reproduced a claim-to-source lookup and the exact figure in the disclosure, fetched and verified the page image, located a specific workbook version, inspected a formula and its inputs, checked slide positions and embedded records, and resolved the link for the five missing signs. These examples can be rechecked below.
+
+### Check a research answer
+
+| Task | Where to verify |
+|---|---|
+| Follow the first claim through the source register | [Claim register](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/datasets/CLAIM-REGISTER-s-ea1a7730a49d4f2483624bd0/part-0001.md), [disclosure page 2](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/documents/2026-Q3-Report-s-9955467947736a022e64084e/part-0002.md) and [rendered page](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/documents/2026-Q3-Report-s-9955467947736a022e64084e/page-0002.png). Compare the reported value, period and units. |
+| Check a formula independently | [Hours worksheet](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/financial_models/C2-Hours-v002-s-8a6a04faf2d2958310f619b0/part-0001.md). Look at D5, the referenced inputs, the saved value and the comparison separately. |
+| Interpret slide layout | [Laser decision, slide 1](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/documents/A1-Laser-decision-v2-0-s-28256f7854cc84b9fd2b6672/part-0001.md). Match the shape IDs and coordinates to the proposed reading order. |
+| Locate an interactive exhibit | [Exhibit viewer](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/documents/Exhibit-viewer-s-0a9e611e7d3850e9dea893ad/part-0001.md). Find the architecture identifier in the first JSON group and cite its item number. |
+| Check a chart | [Annual report, page 15](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/762a673b2f9e6a85d4c3c6ef905854c2ea3112c0/knowledge/documents/2025-FY-Report-s-425afd5f36ff72edb631254c/page-0015.png). Read the legends and scales visually. Confirm material numbers in the original. |
+
+Repository checks cannot establish whether a particular ChatGPT account can retrieve or interpret every part. Run the [in-app check](CHATGPT.md#verify-retrieval-after-each-refresh) in the intended account. Archives remain inventories. Full and partial statuses retain the same meanings as in the [coverage report](../knowledge/EXTRACTION_REPORT.md).
+
 ## Full-text release 2.0
 
 The owner authorized permanent public publication of approved transformed research, including third-party material. This release removes the filename and folder sensitivity filters and retains mechanical checks for credentials, unsafe containers, unsupported formats and operational code.
