@@ -1,0 +1,140 @@
+{
+  "directories": {
+    "00_Sources": "external evidence (unconfirmed)",
+    "01_Prompts": "prompt",
+    "02_Research": "derived analysis",
+    "03_Registers": "register",
+    "04_Financial_Models": "financial model",
+    "05_Quality_Control": "quality control",
+    "06_Final_Synthesis": "final synthesis",
+    "*": "unclassified research"
+  },
+  "root_documents": [
+    "PROJECT_BRIEF.md",
+    "RESEARCH_PLAN.md",
+    "SLIDE_BLUEPRINT.md",
+    "README.md"
+  ],
+  "formats": [
+    "csv",
+    "psv",
+    "txt",
+    "md",
+    "pdf",
+    "pptx",
+    "xlsx",
+    "zip",
+    "html",
+    "json",
+    "docx"
+  ],
+  "code": [
+    "py",
+    "js",
+    "mjs",
+    "sh",
+    "ps1",
+    "bat",
+    "exe",
+    "ipynb",
+    "xlsm",
+    "docm",
+    "pptm"
+  ],
+  "technical": [
+    "sha256",
+    "yml",
+    "yaml",
+    "toml",
+    "ini",
+    "lock",
+    "cfg"
+  ],
+  "exclude": [
+    "01_Prompts",
+    "AGENTS.md",
+    "node_modules",
+    "__pycache__",
+    "Restricted",
+    "THREAD_WORKFLOW.md"
+  ],
+  "sensitive": "(?i)(^|/)(\\.env.*|\\.ssh|id_(rsa|ed25519).*|[^/]*(credentials|passwords|private[_-]?key|secrets?)[^/]*|[^/]+\\.(pem|key|pfx|p12|kdbx|keystore))($|/)",
+  "version": "(?i)(?<![a-z0-9])v[0-9]+(?:\\.[0-9]+)*",
+  "historical": [
+    "History",
+    "Superseded",
+    "Archive"
+  ],
+  "versions_verified": {
+    "05_Quality_Control/Partner_Release_v005/README.md": {
+      "supersedes": "05_Quality_Control/WAVE10_REVIEW/REVIEW.md",
+      "evidence": "05_Quality_Control/PMO_STATUS.md",
+      "locator": "line 7",
+      "scope": "C2 pending status only",
+      "hashes": {
+        "05_Quality_Control/Partner_Release_v005/README.md": "d4af5fe95e60566c460a72376ebfe95d4eca1e2e94e95a8245c30d6cec1ef871",
+        "05_Quality_Control/WAVE10_REVIEW/REVIEW.md": "1355d3bb340b7ab578386f380fc5da364c0c2f1c51c007026387d93687ec5b41",
+        "05_Quality_Control/PMO_STATUS.md": "88dab8208d83c76912e1d4b046f8f3e0a716e4b5c80029b35bbda3721301f895"
+      }
+    }
+  },
+  "dataset": {
+    "delimiters": {
+      "csv": [
+        ",",
+        ";",
+        "|",
+        "\t"
+      ],
+      "psv": [
+        "|",
+        "~",
+        "\t"
+      ]
+    },
+    "missing": [
+      "",
+      "NA",
+      "N/A",
+      "NULL"
+    ],
+    "sample_rows": 2,
+    "chunk_rows": 500
+  },
+  "chunk_bytes": 49152,
+  "max_file": 33554432,
+  "max_total": 268435456,
+  "max_files": 12000,
+  "zip": {
+    "entries": 2000,
+    "bytes": 100663296,
+    "ratio": 300,
+    "depth": 0
+  },
+  "ocr": "manual-review",
+  "warn_page_chars": 50,
+  "fatal": {
+    "max_failed": 2,
+    "min_coverage": 0.95,
+    "min_retained": 0.9,
+    "required": [
+      "03_Registers/CLAIM_REGISTER.csv",
+      "03_Registers/SOURCE_REGISTER.csv",
+      "04_Financial_Models/MODEL_DICTIONARY.md",
+      "05_Quality_Control/TASK_TRACKER.csv"
+    ],
+    "min_by_format": {
+      "csv": 1000,
+      "xlsx": 30,
+      "pdf": 40,
+      "pptx": 4,
+      "psv": 3,
+      "md": 230
+    },
+    "min_primary": 6,
+    "min_primary_text_ratio": 0.8
+  },
+  "included_directories": [
+    "*"
+  ]
+}
