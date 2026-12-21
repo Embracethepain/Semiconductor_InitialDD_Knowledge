@@ -9,7 +9,14 @@ Two clean offline builds of [46fd87a](https://github.com/Embracethepain/Semicond
 - All 37 synthetic tests passed, including credential detection, permitted research names, sheet boundaries, archive integrity and publication safety. Actionlint, Ruff and formatting checks passed.
 - A separate audit compared all 91,862 data records and approved text with the original snapshot, checked 13,210 internal links and counted 721 PDF pages, 89,023 populated workbook cells and 18,197 formula entries. Four PDF pages needed additional text review. All visual evidence and formula caches still require original-source checks.
 - A temporary Git test migrated the existing public catalog, preserved unrelated files and confirmed the second publication produced no commit. An evidence check followed claim record 1 through its source register entry and located the exact number on page 2 of the disclosure.
-- These are local results. Always use [the latest extraction report](../knowledge/EXTRACTION_REPORT.md) for current counts and the [Actions page](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/workflows/build.yml) for hosted outcomes. ChatGPT app retrieval requires a separate account-level check.
+
+### GitHub verification
+
+[PR #3](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/pull/3) merged the full-text release. [Validate only](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50868896618) passed without uploading an artifact or publishing. [Build and publish](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50869430910) passed both jobs and produced [commit e31d36a](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/commit/e31d36ae15b44ebccb5b36130f55397664ad9815).
+
+A fresh fetch verified every published file against the checksums from the independent local builds and resolved all 13,210 internal knowledge links. The generated commit changed only the managed tree. The published claim-register lookup matched the original disclosure extract and the workbook example labeled its cached formula values as unverified. Examples from this snapshot include the [claim register](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/e31d36ae15b44ebccb5b36130f55397664ad9815/knowledge/datasets/CLAIM-REGISTER-s-ea1a7730a49d4f2483624bd0/part-0001.md) and [Q3 report](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/blob/e31d36ae15b44ebccb5b36130f55397664ad9815/knowledge/documents/2026-Q3-Report-s-9955467947736a022e64084e/part-0001.md).
+
+Always use [the latest extraction report](../knowledge/EXTRACTION_REPORT.md) for current counts and the [Actions page](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/workflows/build.yml) for hosted outcomes. GitHub verification does not establish ChatGPT retrieval. Run the [account-level check](CHATGPT.md) when connecting the app.
 
 ## Initial metadata-only deployment
 
