@@ -13,7 +13,7 @@ from reportlab.pdfgen.canvas import Canvas
 from xlsxwriter import Workbook
 
 from src.extract import (
-    Sensitive,
+    MacroPresent,
     dataset,
     excel,
     extract,
@@ -192,8 +192,12 @@ class Readers(unittest.TestCase):
             "nested archive omitted",
             str(inspect_zip(archive("a.zip", b"zip"), "zip", {}).units),
         )
-        with self.assertRaises(Sensitive):
-            inspect_zip(archive(".env", "x"), "zip", {})
+        self.assertIn(
+            "credentials.txt",
+            str(inspect_zip(archive("credentials.txt", "research"), "zip", {}).units),
+        )
+        with self.assertRaises(MacroPresent):
+            inspect_zip(archive("xl/vbaProject.bin", "x"), "xlsx", {})
         for data in [
             archive("../bad", "a"),
             archive("link", "x", stat.S_IFLNK),

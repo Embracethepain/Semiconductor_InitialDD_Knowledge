@@ -1,6 +1,17 @@
 # Acceptance record
 
-## Live release
+## Full-text release 2.0
+
+The owner authorized permanent public publication of approved transformed research, including third-party material. This release removes the filename and folder sensitivity filters and retains mechanical checks for credentials, unsafe containers, unsupported formats and operational code.
+
+Two clean offline builds of [46fd87a](https://github.com/Embracethepain/Semiconductor_InitialDD/tree/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f) produced byte-identical verified bundles (SHA-256 `341ef2c780b62c383505dd4209318ee36936385186c7a40c7765d43617e8de28`). All 1,869 paths and file hashes matched the previous hosted inventory. The output contained 4,448 files, including 1,644 evidence cards and 2,507 numbered parts. There were 1,516 full, 128 partial, 225 operational or technical exclusions, zero failed and zero unsupported. No research files were excluded by sensitivity labels.
+
+- All 37 synthetic tests passed, including credential detection, permitted research names, sheet boundaries, archive integrity and publication safety. Actionlint, Ruff and formatting checks passed.
+- A separate audit compared all 91,862 data records and approved text with the original snapshot, checked 13,210 internal links and counted 721 PDF pages, 89,023 populated workbook cells and 18,197 formula entries. Four PDF pages needed additional text review. All visual evidence and formula caches still require original-source checks.
+- A temporary Git test migrated the existing public catalog, preserved unrelated files and confirmed the second publication produced no commit. An evidence check followed claim record 1 through its source register entry and located the exact number on page 2 of the disclosure.
+- These are local results. Always use [the latest extraction report](../knowledge/EXTRACTION_REPORT.md) for current counts and the [Actions page](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/workflows/build.yml) for hosted outcomes. ChatGPT app retrieval requires a separate account-level check.
+
+## Initial metadata-only deployment
 
 [Implementation PR #1](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/pull/1) merged into main. The initial public release contained 181 catalog files and 1,569 distinct links to included originals. The 213 excluded paths were represented by opaque IDs. See [the current extraction report](../knowledge/EXTRACTION_REPORT.md) for subsequent updates.
 
@@ -11,7 +22,7 @@
 | [Second publication](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50864024883) | The source advanced to [46fd87a](https://github.com/Embracethepain/Semiconductor_InitialDD/tree/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f). Detected 87 added and 15 changed paths. [Updated catalog](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/commit/da2db3979eca46ade2dfad5d011511bf378c77d8) reconciled 1,869 files with 1,516 full, 128 partial, 225 excluded, zero failed and zero unsupported. All 194 public files matched the catalog renderer. |
 | [Repeat publication](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50864533279) | Attempt 1 stopped at anonymous acquisition. Publication was skipped and main remained at da2db39. The cause was unavailable from job status. Attempt 2 on a fresh runner succeeded without changing credentials or settings. Both jobs passed and main remained at da2db39, confirming no duplicate commit. |
 
-GitHub run and job statuses, the artifact listing and the resulting Git tree were checked directly. The cloud network blocked downloads of detailed runner logs. The hosted source acquisition step passed using the fixed anonymous client. ChatGPT app retrieval still needs [verification in the intended account](CHATGPT.md). Public links can require browser access to the original files. The full extracts are temporary validation data and are unavailable from this repository.
+GitHub run and job statuses, the artifact listing and the resulting Git tree were checked directly. The cloud network blocked downloads of detailed runner logs. The hosted source acquisition step passed using the fixed anonymous client. ChatGPT app retrieval still needs [verification in the intended account](CHATGPT.md). Public links can require browser access to the original files. These first runs published links only. The subsequent full-text release replaces this behavior.
 
 ## Scope and preflight
 
@@ -52,9 +63,9 @@ The readers extracted 714 PDF pages, 87,863 populated workbook cells and 17,827 
 | Risk | Control and remaining exposure |
 |---|---|
 | Source writes, fallback authentication, redirects | Fixed HTTPS GETs only, anonymous response checks, no Git client for source. Direct network access is required. Never add a token to recover access. |
-| Public or wrong destination | Job predicates plus live API, ID, origin, parent and SHA checks. The public deployment publishes metadata and links only. Review paths for sensitive information. |
+| Public or wrong destination | Job predicates plus live API, ID, origin, parent and SHA checks. The current deployment publishes approved research in full. Review new content and usage rights. |
 | Dangerous documents, archives or instructions | Limits, offline container, safe member paths, XML controls and quoted output. Parser bugs, denial of service and prompt injection remain possible. Do not execute evidence. |
-| Secrets and redistribution | Restricted paths, binary and text pattern checks, allowlisted catalog fields, no raw document publication. Patterns can miss obfuscated material and give false positives. Check licenses, member access and third-party permissions separately. |
+| Secrets and redistribution | Output credential scans, path controls and owner approval for transformed research. Patterns can miss obfuscated material and give false positives. Check licenses, member access and third-party permissions separately. |
 | Failed, overlapping or stale rebuild | Temporary outputs, fresh index, checksum list, fast-forward only and independent verification. Source may advance during a build. History and old clones retain earlier copies. Recheck the latest commit after connectivity failures. |
 | Citation and model errors | Immutable paths, SHA-256, page and cell locations, record round-trips and partial flags. Bad register data, imprecise upstream spreadsheet values, stale caches and visual omissions are still possible. |
 | Duplicate, contradictory or outdated evidence | Byte matches and scoped version rules aid review. Similar but edited documents need human reconciliation. No version number is an approval. |
@@ -64,6 +75,6 @@ The readers extracted 714 PDF pages, 87,863 populated workbook cells and 17,827 
 
 Two fresh offline Docker builds passed the coverage gates and independent host verification. Their 4,089-file tar bundles matched byte for byte with SHA-256 `7d34d170c6541e93b557465ac283991494ab203395e491bd7052c69f8984d723`. The external audit resolved 11,966 internal navigation links. The largest Markdown view measured 50,485 bytes. The separately rerun final fixture split passed 25 offline container tests and seven host publication tests.
 
-## Public deployment checks
+## Historical catalog checks
 
-The public release projects verified inventory metadata into an allowlisted JSON artifact. The full document bundle is confined to the build runner. The final test suite passed 35 of 35 tests, including rejection of unapproved public fields, sensitive paths, malformed artifacts and accidental workflow upload of full extracts. These local checks are independent of GitHub-hosted execution and connector acceptance.
+The original catalog projected verified inventory metadata into an allowlisted JSON artifact. That version's test suite passed 35 of 35 tests, including rejection of unapproved public fields, sensitive paths, malformed artifacts and accidental workflow upload of full extracts. These local checks are independent of GitHub-hosted execution and connector acceptance.

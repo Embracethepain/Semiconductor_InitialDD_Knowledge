@@ -1,10 +1,22 @@
 # Semiconductor due diligence knowledge base
 
-This public repository indexes a pinned snapshot of [Semiconductor_InitialDD](https://github.com/Embracethepain/Semiconductor_InitialDD). Use its catalog to find the original documents, registers, exhibits and financial models. It does not create forecasts, presentations or strategic conclusions.
+[Start here](knowledge/START_HERE.md) · [Documents](knowledge/SOURCE_INDEX.md) · [Datasets](knowledge/DATASET_INDEX.md) · [Financial models](knowledge/MODEL_INDEX.md) · [Registers](knowledge/REGISTER_INDEX.md) · [Coverage](knowledge/EXTRACTION_REPORT.md)
 
-**Public release scope** covers links, file paths for included items, IDs, SHA-256 fingerprints, version markers, record counts and extraction status. The workflow extracts documents and checks data in an isolated runner. Full text, data parts, document metadata, parser diagnostics and prior conclusions stay out of public Git and downloadable artifacts. Excluded, failed and unsupported paths appear only as opaque identifiers. Anyone can see published file names, links, run summaries and repository history. Review names and usage rights before running. The linked source is itself public.
+This public repository stores AI-readable evidence extracted from a pinned snapshot of [Semiconductor_InitialDD](https://github.com/Embracethepain/Semiconductor_InitialDD). Open an index, select a source, and follow its card to the numbered Markdown parts. Each part includes the original source link, commit and fingerprint. The pipeline does not create forecasts, presentations or strategic conclusions.
 
-[Open the catalog](knowledge/START_HERE.md) · [Routine operation](docs/OPERATOR_GUIDE.md) · [ChatGPT instructions](docs/CHATGPT.md) · [Architecture and safeguards](docs/ENGINEERING.md) · [Acceptance evidence](docs/VALIDATION.md)
+**Publication is permanent.** A successful publish writes the approved extracts to public Git history, including document text, dataset records, financial model values, formulas, available caches and third-party material. The manifest includes the inventory of all tracked paths, including operational files. Folder names and confidentiality labels do not withhold research. Check the rights for new material before each refresh. A one-day transfer artifact contains the same generated tree. Raw source binaries and operational scripts are never copied into the published tree.
+
+[Routine operation](docs/OPERATOR_GUIDE.md) · [ChatGPT instructions](docs/CHATGPT.md) · [Architecture and safeguards](docs/ENGINEERING.md) · [Acceptance evidence](docs/VALIDATION.md)
+
+## Reading the evidence
+
+| Question | Where to look |
+|---|---|
+| Which claims were accepted and under what conditions? | [Registers](knowledge/REGISTER_INDEX.md), then the tracker, gates, claims and aliases. Check the actual data parts. |
+| What did the original report say? | [Sources](knowledge/SOURCE_INDEX.md), then the card and the part covering the page, slide or lines. Use the original for visual checks. |
+| What does the model assume? | [Workbooks](knowledge/MODEL_INDEX.md), then the sheet and cell ranges. Headers are in the first part for each sheet. Cached results may be stale. |
+| Where are the complete numbers? | [Datasets](knowledge/DATASET_INDEX.md). Card samples are previews. Every data part repeats the columns and gives the logical record range. |
+| Is the material current? | [Versions](knowledge/VERSION_REGISTER.md) and review decisions. Version order alone does not establish approval. |
 
 ## One-time setup
 
@@ -26,7 +38,7 @@ flowchart TD
     D --> E[Offline tests and full rebuild]
     E --> F[Verify data, links, manifest and checksums]
     F --> G[Validate only ends here]
-    F --> H[Build and publish transfers checked catalog JSON]
+    F --> H[Transfer only verified knowledge files]
     H --> I[Recheck public main and commit only knowledge]
 ~~~
 
@@ -36,10 +48,10 @@ Source acquisition is read-only. A change to the source during a run waits for t
 
 - **Full** means supported text or dataset records were retained. Accuracy still depends on the source.
 - **Partial** means material such as layout, charts, archive members or workbook behavior may be missing. Open the immutable link and inspect the original. Formula caches can be stale even when populated.
-- **Excluded** means policy withheld the item, including instructions, code and restricted paths.
+- **Excluded** means policy withheld the item, including operational instructions, code and technical configuration.
 - **Failed** means the reader could not recover it. Check the original file and unresolved large file pointers. **Unsupported** means no approved reader exists. Both require review even when the run passed.
 
-A green run confirms configured checks passed. It does not establish evidence sufficiency. Use the task tracker, release conditions, gate log, aliases and model dictionary. Check issue and assumption registers. A version number or many identical copies do not increase authority. Follow the catalog links to the original records. Inspect original visuals, units and model assumptions. The public catalog cannot provide exact parser warnings or answer a research question on its own.
+A green run confirms configured checks passed. It does not establish evidence sufficiency. Use the task tracker, release conditions, gate log, aliases and model dictionary. Check issue and assumption registers. A version number or many identical copies do not increase authority. Read the warnings on the card. Inspect original visuals, units and model assumptions before citing numbers.
 
 ## Recovery and maintenance
 

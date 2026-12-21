@@ -10,9 +10,8 @@ import urllib.request
 from pathlib import Path
 
 from .acquire import NoRedirect
-from .catalog import read_report, render
 from .policy import DEST, DEST_ID, REMOTE, commit_ok, identity, require
-from .verify import bundle_digest, summary, validate_folder
+from .verify import bundle_digest, summary, unpack, validate_folder
 
 
 def git(*args, data=None, extra=None):
@@ -136,8 +135,7 @@ def prepare(file, digest):
     require(bundle_digest(file) == digest, "Artifact digest mismatch")
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "knowledge"
-        manifest = read_report(file)
-        render(manifest, folder)
+        manifest = unpack(file, folder)
         head = candidate(base, folder, Path(tmp) / "index", manifest["commit"])
     return head or base
 

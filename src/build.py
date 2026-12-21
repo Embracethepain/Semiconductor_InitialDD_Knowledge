@@ -6,7 +6,6 @@ import json
 import logging
 import re
 import sys
-import tarfile
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -14,11 +13,10 @@ from pathlib import Path
 import jsonschema
 
 from .audit import audit
-from .extract import Sensitive, extract
+from .extract import MacroPresent, extract
 from .policy import (
     CONFIG,
     ROOT,
-    SECRET,
     SOURCE,
     STATUSES,
     VERSION,
@@ -33,6 +31,7 @@ from .policy import (
     sha,
 )
 from .render import Writer, card, catalogs
+from .verify import pack
 
 
 def inventory(root):
@@ -56,8 +55,6 @@ def register(root, p, key):
     if not file.exists():
         return {}
     b = file.read_bytes()
-    if SECRET.search(b):
-        return {}
     rows = csv.DictReader(io.StringIO(b.decode("utf-8-sig"), newline=""), strict=True)
     return {row[key]: row for row in rows if row[key]}
 
@@ -134,8 +131,6 @@ def make_entry(p, data, commit, context):
         e.update(status=status, warnings=[reason])
         return e, None
 
-    if re.search(CONFIG["sensitive"], p) or SECRET.search(data):
-        return skip("Possible sensitive material withheld")
     if data.startswith(b"version https://git-lfs.github.com/spec/"):
         return skip(
             "Unresolved Git LFS pointer. Obtain approved bytes separately.", "failed"
@@ -146,7 +141,7 @@ def make_entry(p, data, commit, context):
         for part in parts
     ):
         return skip(
-            "Excluded by path or type policy. Operational, restricted or non-evidence material."
+            "Excluded by path or type policy. Operational or non-evidence material."
         )
     included = CONFIG["included_directories"]
     if len(parts) > 1 and "*" not in included and folder not in included:
@@ -198,8 +193,8 @@ def make_entry(p, data, commit, context):
             topics=[" ".join(s.split())[:150] for s in terms if s][:14],
         )
         return e, r
-    except Sensitive:
-        return skip("Possible sensitive member or macro withheld")
+    except MacroPresent:
+        return skip("Macro-enabled Office package withheld")
     except (Unsafe, MemoryError, RecursionError):
         raise
     except Exception as exc:
@@ -332,17 +327,6 @@ def build(root, output, commit, expected, old=()):
     audit(root, output, m, writer.digests)
     (output / "FILES.json").write_text(encode(writer.digests))
     return m
-
-
-def pack(root, dest):
-    with tarfile.open(dest, "x", format=tarfile.USTAR_FORMAT) as tar:
-        for path in sorted(root.rglob("*")):
-            if path.is_dir():
-                continue
-            data = path.read_bytes()
-            info = tarfile.TarInfo(path.relative_to(root).as_posix())
-            info.size = len(data)
-            tar.addfile(info, io.BytesIO(data))
 
 
 def main():

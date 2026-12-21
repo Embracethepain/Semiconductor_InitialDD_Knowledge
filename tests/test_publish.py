@@ -141,10 +141,13 @@ class Publication(unittest.TestCase):
         self.assertEqual(yaml.count("persist-credentials: false"), 2)
         self.assertIn("on:\n  workflow_dispatch:", read)
 
-    def test_publication_artifact_is_catalog_only(self):
+    def test_publication_artifact_is_approved_bundle_only(self):
         yaml = (ROOT / ".github/workflows/build.yml").read_text()
         self.assertNotIn("private == true", yaml)
         self.assertEqual(yaml.count("private == false"), 2)
         upload = yaml.split("uses: actions/upload-artifact", 1)[1]
-        self.assertIn("path: ${{ runner.temp }}/catalog.json", upload)
-        self.assertNotIn("knowledge.tar", upload)
+        self.assertIn("path: ${{ runner.temp }}/out/knowledge.tar", upload)
+        self.assertNotIn("catalog.json", upload)
+        self.assertIn("transfer/knowledge.tar", upload)
+        self.assertNotIn("snapshot/", upload)
+        self.assertIn("retention-days: 1", upload)

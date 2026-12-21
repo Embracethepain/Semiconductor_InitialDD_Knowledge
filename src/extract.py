@@ -13,7 +13,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from defusedxml import ElementTree as ET
 
-from .policy import CONFIG, SECRET, Unsafe, path_ok, require, sha
+from .policy import CONFIG, Unsafe, path_ok, require, sha
 
 
 @dataclass
@@ -169,7 +169,7 @@ def members(z):
             yield entry
 
 
-class Sensitive(Exception):
+class MacroPresent(Exception):
     pass
 
 
@@ -181,11 +181,9 @@ def inspect_zip(data, fmt, hashes):
             name = info.filename
             b = z.read(info)
             require(len(b) == info.file_size, "Incorrect ZIP size")
-            if re.search(CONFIG["sensitive"], name) or SECRET.search(b):
-                raise Sensitive
             if fmt != "zip":
                 if name.lower().endswith("vbaproject.bin"):
-                    raise Sensitive
+                    raise MacroPresent
                 if name.endswith((".xml", ".rels")) and (
                     b"<!DOCTYPE" in b or b"<!ENTITY" in b
                 ):

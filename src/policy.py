@@ -13,7 +13,7 @@ DEST = SOURCE + "_Knowledge"
 REMOTE = "https://github.com/" + DEST
 SOURCE_ID = 1503641263
 DEST_ID = 1505964379
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 STATUSES = ("full", "partial", "excluded", "failed", "unsupported")
 MARKER = "Semiconductor_InitialDD_Knowledge managed v1\n"
 SECRET = re.compile(
@@ -80,7 +80,7 @@ def commit_ok(commit):
 def outputs_ok(p):
     require(
         re.fullmatch(
-            r"(?:START_HERE|SOURCE_INDEX|TOPIC_INDEX|DATASET_INDEX|VERSION_REGISTER|EXTRACTION_REPORT)\.md|MANIFEST\.json|MANAGED|indexes/[a-z0-9_-]+\.md|(?:datasets|documents)/[A-Za-z0-9_-]+/(?:card|part-[0-9]+)\.md",
+            r"(?:START_HERE|SOURCE_INDEX|TOPIC_INDEX|DATASET_INDEX|MODEL_INDEX|REGISTER_INDEX|VERSION_REGISTER|EXTRACTION_REPORT)\.md|MANIFEST\.json|MANAGED|indexes/[a-z0-9_-]+\.md|(?:datasets|documents|financial_models)/[A-Za-z0-9_-]+/(?:card|part-[0-9]+)\.md",
             path_ok(p),
         ),
         "Unexpected output path",
@@ -98,3 +98,18 @@ def implementation():
         ROOT / "config/manifest.schema.json",
     ]
     return sha("".join(sha(p.read_bytes()) for p in paths).encode())
+
+
+def collection(fmt):
+    if fmt == "xlsx":
+        return "financial_models"
+    if fmt in ("csv", "psv"):
+        return "datasets"
+    return "documents"
+
+
+def extract_folder(entry):
+    stem = (
+        re.sub("[^A-Za-z0-9]+", "-", Path(entry["path"]).stem).strip("-")[:52] or "item"
+    )
+    return f"{collection(entry['format'])}/{stem}-{entry['id']}"
