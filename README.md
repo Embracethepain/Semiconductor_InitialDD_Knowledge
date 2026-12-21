@@ -4,7 +4,7 @@ This public repository indexes a pinned snapshot of [Semiconductor_InitialDD](ht
 
 **Public release scope** covers links, file paths for included items, IDs, SHA-256 fingerprints, version markers, record counts and extraction status. The workflow extracts documents and checks data in an isolated runner. Full text, data parts, document metadata, parser diagnostics and prior conclusions stay out of public Git and downloadable artifacts. Excluded, failed and unsupported paths appear only as opaque identifiers. Anyone can see published file names, links, run summaries and repository history. Review names and usage rights before running. The linked source is itself public.
 
-[Routine operation](docs/OPERATOR_GUIDE.md) · [ChatGPT instructions](docs/CHATGPT.md) · [Architecture and safeguards](docs/ENGINEERING.md) · [Acceptance evidence](docs/VALIDATION.md)
+[Open the catalog](knowledge/START_HERE.md) · [Routine operation](docs/OPERATOR_GUIDE.md) · [ChatGPT instructions](docs/CHATGPT.md) · [Architecture and safeguards](docs/ENGINEERING.md) · [Acceptance evidence](docs/VALIDATION.md)
 
 ## One-time setup
 
@@ -43,7 +43,7 @@ A green run confirms configured checks passed. It does not establish evidence su
 
 ## Recovery and maintenance
 
-If validation fails, use the last published commit until the issue is resolved. Check **Actions → failed run → failed step**. If the public source is unavailable or private, stop. Do not supply a token. If main moved, start a new run instead of rerunning only publication. For a rejected push, verify the current main commit before retrying and keep protections in place. If a scan, parser, integrity or coverage gate stops the run, share the run URL and failing step with Codex in the approved workspace. Never paste secrets or confidential evidence into public logs or issues.
+If validation fails, use the last published commit until the issue is resolved. Check **Actions → failed run → failed step**. If acquisition fails, check the [operator guide](docs/OPERATOR_GUIDE.md#if-a-run-stops). Stop if the source is private. Do not supply a token. If main moved, start a new run instead of rerunning only publication. For a rejected push, verify the current main commit before retrying and keep protections in place. If a scan, parser, integrity or coverage gate stops the run, share the run URL and failing step with Codex in the approved workspace. Never paste secrets or confidential evidence into public logs or issues.
 
 If an already published snapshot is incorrect, pause refreshes. Open the last good commit through **Code → Commits → Browse files** to consult it. Ask Codex to prepare a reviewed revert of the affected generated commit on the destination only, preserving later unrelated work. Correct the underlying research through its normal owner process or correct the ingestion policy, then validate and rebuild. A refreshed tree removes stale extracts. Git history, clones, artifacts and connector caches may retain earlier copies. For exposure, restrict access immediately, contact your security administrator, revoke affected credentials and arrange retention and history remediation. A revert alone cannot purge secrets.
 

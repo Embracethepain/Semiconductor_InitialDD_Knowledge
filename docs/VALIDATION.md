@@ -1,10 +1,23 @@
 # Acceptance record
 
+## Live release
+
+[Implementation PR #1](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/pull/1) merged into main. The initial public release contained 181 catalog files and 1,569 distinct links to included originals. The 213 excluded paths were represented by opaque IDs. See [the current extraction report](../knowledge/EXTRACTION_REPORT.md) for subsequent updates.
+
+| GitHub Actions check | Result |
+|---|---|
+| [Validate only](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50862986753) | Passed. Publication skipped, zero uploaded artifacts and unchanged main. |
+| [Build and publish](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50863617259) | Passed both jobs. [Published catalog](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/commit/21b135aa9dd51c1716ab74de1c5caaab80facaf3) matched the local public manifest and all 181 independently rendered files. |
+| [Second publication](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50864024883) | The source advanced to [46fd87a](https://github.com/Embracethepain/Semiconductor_InitialDD/tree/46fd87a9111b884e4ff215f4cbcd99ab5a3dd69f). Detected 87 added and 15 changed paths. [Updated catalog](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/commit/da2db3979eca46ade2dfad5d011511bf378c77d8) reconciled 1,869 files with 1,516 full, 128 partial, 225 excluded, zero failed and zero unsupported. All 194 public files matched the catalog renderer. |
+| [Repeat publication](https://github.com/Embracethepain/Semiconductor_InitialDD_Knowledge/actions/runs/50864533279) | Attempt 1 stopped at anonymous acquisition. Publication was skipped and main remained at da2db39. The cause was unavailable from job status. Attempt 2 on a fresh runner succeeded without changing credentials or settings. Both jobs passed and main remained at da2db39, confirming no duplicate commit. |
+
+GitHub run and job statuses, the artifact listing and the resulting Git tree were checked directly. The cloud network blocked downloads of detailed runner logs. The hosted source acquisition step passed using the fixed anonymous client. ChatGPT app retrieval still needs [verification in the intended account](CHATGPT.md). Public links can require browser access to the original files. The full extracts are temporary validation data and are unavailable from this repository.
+
 ## Scope and preflight
 
-The local destination checkout matched GitHub main at `86350a4a89390e218c249a064c244c2bb2d3fa88`. GitHub reported destination ID **1505964379**, **public**, main. No remote implementation, visibility change, generated output, production run or ChatGPT verification was authorized by that finding. The workflows API listed zero workflows. The branch endpoint reported unprotected main and the branch rules response listed no rules. The Actions permissions endpoint returned 403. Recheck access after any visibility change.
+The local destination checkout matched GitHub main at `86350a4a89390e218c249a064c244c2bb2d3fa88`. GitHub reported destination ID **1505964379**, **public**, main. The owner confirmed that this visibility is intentional. The initial local work preceded deployment. The workflows API listed zero workflows. The branch endpoint reported unprotected main and the branch rules response listed no rules. The Actions permissions endpoint returned 403. The hosted jobs later verified the necessary read and publication permissions.
 
-The source was public main with ID **1503641263**. All source operations were read-only. The environment's proxy added GitHub app authentication to initial API metadata checks despite no supplied authorization header. No credentials were requested, read from files or sent by the implementation. The strict production client deliberately bypasses inherited proxies and stopped here on a network error, including on direct retry. It never tried privileged access. Direct anonymous API access and independent Git blob comparison on GitHub Actions remain integration checks.
+The source was public main with ID **1503641263**. All source operations were read-only. The environment's proxy added GitHub app authentication to initial API metadata checks despite no supplied authorization header. No credentials were requested, read from files or sent by the implementation. The strict production client deliberately bypasses inherited proxies and stopped here on a network error, including on direct retry. It never tried privileged access. The GitHub-hosted jobs subsequently passed the direct anonymous API check and the independent Git blob comparison.
 
 For real-file validation the logged-out GitHub webpage independently identified the canonical name, numeric ID, visibility, default branch and head. A clean client without supplied credentials fetched the public codeload archive by SHA and GitHub's public file finder list through the required cloud network. The archive's PAX commit matched, and all 1,782 paths matched the separate file list. Local blob checks were based on the archive bytes. This establishes real extraction coverage without implying an independent remote blob hash check or assurance about transparent proxy behavior.
 
@@ -50,10 +63,6 @@ The readers extracted 714 PDF pages, 87,863 populated workbook cells and 17,827 
 ## Original offline repeatability
 
 Two fresh offline Docker builds passed the coverage gates and independent host verification. Their 4,089-file tar bundles matched byte for byte with SHA-256 `7d34d170c6541e93b557465ac283991494ab203395e491bd7052c69f8984d723`. The external audit resolved 11,966 internal navigation links. The largest Markdown view measured 50,485 bytes. The separately rerun final fixture split passed 25 offline container tests and seven host publication tests.
-
-## Outstanding integration gates
-
-Verify the public destination and release scope, merge the reviewed branch, confirm policy permits the workflow, run **Validate only**, then **Build and publish**, and repeat unchanged. Check the actual summary, branch commit, retrieval prompt and rights before operational reliance. No GitHub Actions run ID, published knowledge commit or connector result is claimed here.
 
 ## Public deployment checks
 
