@@ -205,3 +205,155 @@ class Readers(unittest.TestCase):
         ]:
             with self.assertRaises(Unsafe):
                 extract(data, "zip", {})
+
+
+class EnhancedReaders(unittest.TestCase):
+    def test_scanned_page_and_inert_derivative(self):
+        from PIL import Image, ImageDraw, ImageFont
+        from reportlab.lib.utils import ImageReader
+
+        from src.page_view import verify_view
+
+        image = Image.new("RGB", (900, 180), "white")
+        ImageDraw.Draw(image).text(
+            (40, 42),
+            "REVENUE 12345",
+            fill="black",
+            font=ImageFont.load_default(size=85),
+        )
+        stream = io.BytesIO()
+        c = Canvas(stream, pagesize=(450, 90))
+        c.drawImage(ImageReader(image), 0, 0, width=450, height=90)
+        c.showPage()
+        c.save()
+        r = pdf(stream.getvalue())
+        verify_view(r.views[0])
+        self.assertIn("12345", r.units[1][1])
+        self.assertEqual(r.meta["short_or_uncertain_pages"], [1])
+        self.assertEqual(r.meta["ocr_regions"], 1)
+        self.assertIn("ocr_unverified", r.units[1][1])
+        for bad in (
+            r.views[0] + b"tail",
+            r.views[0][:-5],
+            b"bad" * 100,
+            stream.getvalue(),
+        ):
+            with self.assertRaises(Unsafe):
+                verify_view(bad)
+
+    def test_layout_and_page_boundaries(self):
+        stream = io.BytesIO()
+        c = Canvas(stream)
+        for i in (1, 2):
+            c.drawString(40, 700, "Column A")
+            c.drawString(300, 700, "Column B")
+            c.drawString(40, 600, str(i))
+            c.showPage()
+        c.save()
+        r = pdf(stream.getvalue())
+        rows = json.loads(r.units[2][1])
+        self.assertEqual(rows[0][1], [[40.0, "Column A"], [300.0, "Column B"]])
+        self.assertEqual(len(list(chunk_units(r))), 2)
+        self.assertNotEqual(*r.views)
+
+    def test_interactive_data_without_javascript(self):
+        doc = b"""<script type="application/json">[[{"ref":"001","v":1.23000000000000000000}]]</script>
+        <script>const data=[{"name":"Prices","h":["USD"],"r":[[2],[3]]}]; bad();</script>
+        <script>const data=[["abc"]],head=["Memo"]; fetch('never');</script>
+        <script>const data=[1].map(malicious);</script>
+        <script type="application/json">{"duplicate":1,"duplicate":2}</script>
+        <svg><text>Rate</text></svg><img alt="Key figure">"""
+        with patch("socket.socket", side_effect=AssertionError):
+            r = plaintext(doc, "html")
+        body = str(r.units)
+        for s in (
+            "1.23000000000000000000",
+            "001",
+            "data/0/r",
+            "Prices",
+            "USD",
+            "Memo",
+            "Rate",
+            "Key figure",
+        ):
+            self.assertIn(s, body)
+        for s in ("bad()", "never", "duplicate", "malicious"):
+            self.assertNotIn(s, body)
+        self.assertEqual(len(r.warnings), 3)
+        self.assertEqual(r.meta["embedded_items"], 7)
+
+    def test_formula_cross_check_independent_of_upstream_caches(self):
+        stream = io.BytesIO()
+        wb = Workbook(stream, {"in_memory": True})
+        data = wb.add_worksheet("Input data")
+        data.write("A1", 1)
+        data.write("A2", 2)
+        result = wb.add_worksheet("Result")
+        result.write_formula("A1", "=SUM('Input data'!$A$1:$A$2)", None, 999)
+        result.write_formula("B1", "=A1*2", None, 6)
+        result.write_formula("C1", '=IF(B1=6,"ok","bad")', None, "ok")
+        result.write_formula("D1", "=5", None, "")
+        result.write_formula("E1", "=1/0", None, 0)
+        wb.close()
+        r = excel(stream.getvalue())
+        row = json.loads(r.units[-1][1])
+        self.assertEqual(row[0]["precedents"], ["'Input data'!$A$1:$A$2"])
+        self.assertEqual(row[0]["cached_unverified"], "999")
+        self.assertEqual(
+            [x["cache_check"] for x in row],
+            ["differs", "agrees", "agrees", "no_cache", "engine_error"],
+        )
+        self.assertEqual(
+            r.meta["sheets"][1]["formulas_using_other_sheets"], {"Input data": 1}
+        )
+
+    def test_unsafe_formula_never_reaches_engine(self):
+        from src.calculations import analyze
+
+        for expression in (
+            '=WEBSERVICE("url")',
+            '=INDIRECT("B2")',
+            "=NOW()",
+            "=[other.xlsx]Tab!C5",
+            "=SUM(A1:A900000)",
+        ):
+            with self.assertRaises(ValueError):
+                analyze(expression, "S", {"s": "S"})
+        stream = io.BytesIO()
+        wb = Workbook(stream, {"in_memory": True})
+        sheet = wb.add_worksheet()
+        sheet.write_formula("A1", '=INDIRECT("B2")', None, 1)
+        sheet.write_formula("B1", "=A1+1", None, 2)
+        wb.close()
+        with patch("formualizer.Workbook", side_effect=AssertionError):
+            r = excel(stream.getvalue())
+        self.assertEqual(r.meta["comparison"]["totals"], {"not_checked": 2})
+
+    def test_shape_order_and_connections(self):
+        from pptx.enum.shapes import MSO_CONNECTOR
+
+        deck = Presentation()
+        slide = deck.slides.add_slide(deck.slide_layouts[6])
+        bottom = slide.shapes.add_textbox(0, 20000, 10000, 10000)
+        bottom.text = "Second"
+        top = slide.shapes.add_textbox(0, 0, 10000, 10000)
+        top.text = "First"
+        line = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, 0, 10000, 0, 20000)
+        line.begin_connect(top, 2)
+        line.end_connect(bottom, 0)
+        out = io.BytesIO()
+        deck.save(out)
+        result = powerpoint(out.getvalue())
+        s = json.loads(result.units[0][1])
+        self.assertEqual(s["first_text_candidate"], "First")
+        self.assertEqual(s["suggested_top_to_bottom"][0], top.shape_id)
+        self.assertEqual(s["content"][0]["xywh"], [0, 20000, 10000, 10000])
+        self.assertEqual(s["content"][-1]["endCxn"]["id"], str(bottom.shape_id))
+
+    def test_aliases_are_flat_labels_only(self):
+        doc = b"""<script>const names={rev:'Revenue_Table',amt:'Amount.1'};</script>
+        <script>const names={amt:outside()};</script>"""
+        result = plaintext(doc, "html")
+        self.assertIn("Revenue_Table", str(result.units))
+        self.assertNotIn("outside", str(result.units))
+        self.assertIn("unsupported data expression", str(result.warnings))

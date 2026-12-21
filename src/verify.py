@@ -11,6 +11,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
+from .page_view import LIMIT, verify_view
 from .policy import (
     CONFIG,
     MARKER,
@@ -88,13 +89,19 @@ def unpack(file, root):
             if p != "FILES.json":
                 outputs_ok(p)
             limit = 32 * 1024**2 if p in ("MANIFEST.json", "FILES.json") else 320 * 1024
+            if p.endswith(".png"):
+                limit = LIMIT
             require(0 < m.size <= limit, "Unexpected output size")
             data = tar.extractfile(m).read()
-            require(
-                len(data) == m.size and not SECRET.search(data) and b"\0" not in data,
-                "Potential credential or invalid output",
-            )
-            data.decode()
+            require(len(data) == m.size, "Truncated output")
+            if p.endswith(".png"):
+                verify_view(data)
+            else:
+                require(
+                    not SECRET.search(data) and b"\0" not in data,
+                    "Potential credential or invalid output",
+                )
+                data.decode()
             target = root / p
             target.parent.mkdir(parents=True, exist_ok=True)
             with target.open("xb") as f:
@@ -154,6 +161,22 @@ def unpack(file, root):
                 ),
                 "Unexpected publication mapping",
             )
+        if e["format"] == "pdf" and e["outputs"]:
+            n = e.get("page_views", 0)
+            require(type(n) is int and 0 < n <= 12000, "Invalid page count")
+            card = (root / e["outputs"][0]).read_text()
+            for page in range(1, n + 1):
+                name = f"page-{page:04d}.png"
+                path = f"{folder}/{name}"
+                require(
+                    path in paths
+                    and path not in required
+                    and f"[View page {page}]({name})" in card,
+                    "Page view mismatch",
+                )
+                required.add(path)
+        else:
+            require("page_views" not in e, "Unexpected views")
         for p in e["outputs"]:
             require(
                 p in paths and p not in required and ("-" + e["id"] + "/") in p,
@@ -173,7 +196,8 @@ def unpack(file, root):
     )
     require(
         required == {p for p in paths if not p.startswith("indexes/")}
-        and any(p.startswith("indexes/") for p in paths),
+        and "indexes/readability.md" in paths
+        and any(p.endswith("-sources.md") for p in paths),
         "Incomplete or unexpected output",
     )
     return m

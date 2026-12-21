@@ -13,7 +13,7 @@ DEST = SOURCE + "_Knowledge"
 REMOTE = "https://github.com/" + DEST
 SOURCE_ID = 1503641263
 DEST_ID = 1505964379
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 STATUSES = ("full", "partial", "excluded", "failed", "unsupported")
 MARKER = "Semiconductor_InitialDD_Knowledge managed v1\n"
 SECRET = re.compile(
@@ -80,7 +80,7 @@ def commit_ok(commit):
 def outputs_ok(p):
     require(
         re.fullmatch(
-            r"(?:START_HERE|SOURCE_INDEX|TOPIC_INDEX|DATASET_INDEX|MODEL_INDEX|REGISTER_INDEX|VERSION_REGISTER|EXTRACTION_REPORT)\.md|MANIFEST\.json|MANAGED|indexes/[a-z0-9_-]+\.md|(?:datasets|documents|financial_models)/[A-Za-z0-9_-]+/(?:card|part-[0-9]+)\.md",
+            r"documents/[A-Za-z0-9_-]+/page-[0-9]{4,}\.png|(?:START_HERE|SOURCE_INDEX|TOPIC_INDEX|DATASET_INDEX|MODEL_INDEX|REGISTER_INDEX|VERSION_REGISTER|EXTRACTION_REPORT)\.md|MANIFEST\.json|MANAGED|indexes/[a-z0-9_-]+\.md|(?:datasets|documents|financial_models)/[A-Za-z0-9_-]+/(?:card|part-[0-9]+)\.md",
             path_ok(p),
         ),
         "Unexpected output path",

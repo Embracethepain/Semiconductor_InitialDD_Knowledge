@@ -1,10 +1,10 @@
 # Semiconductor due diligence knowledge base
 
-[Start here](knowledge/START_HERE.md) · [Documents](knowledge/SOURCE_INDEX.md) · [Datasets](knowledge/DATASET_INDEX.md) · [Financial models](knowledge/MODEL_INDEX.md) · [Registers](knowledge/REGISTER_INDEX.md) · [Coverage](knowledge/EXTRACTION_REPORT.md)
+[Start here](knowledge/START_HERE.md) · [Documents](knowledge/SOURCE_INDEX.md) · [Datasets](knowledge/DATASET_INDEX.md) · [Financial models](knowledge/MODEL_INDEX.md) · [Registers](knowledge/REGISTER_INDEX.md) · [Coverage](knowledge/EXTRACTION_REPORT.md) · [Document checks](knowledge/indexes/readability.md)
 
 This public repository stores AI-readable evidence extracted from a pinned snapshot of [Semiconductor_InitialDD](https://github.com/Embracethepain/Semiconductor_InitialDD). Open an index, select a source, and follow its card to the numbered Markdown parts. Each part includes the original source link, commit and fingerprint. The pipeline does not create forecasts, presentations or strategic conclusions.
 
-**Publication is permanent.** A successful publish writes the approved extracts to public Git history, including document text, dataset records, financial model values, formulas, available caches and third-party material. The manifest includes the inventory of all tracked paths, including operational files. Folder names and confidentiality labels do not withhold research. Check the rights for new material before each refresh. A one-day transfer artifact contains the same generated tree. Raw source binaries and operational scripts are never copied into the published tree.
+**Publication is permanent.** A successful publish writes the approved extracts to public Git history, including rendered PDF pages, document text, dataset records, financial model values, formulas, available caches and third-party material. The manifest includes the inventory of all tracked paths, including operational files. Folder names and confidentiality labels do not withhold research. Check the rights for new material before each refresh. A one-day transfer artifact contains the same generated tree. Raw source binaries and operational scripts are never copied into the published tree.
 
 [Routine operation](docs/OPERATOR_GUIDE.md) · [ChatGPT instructions](docs/CHATGPT.md) · [Architecture and safeguards](docs/ENGINEERING.md) · [Acceptance evidence](docs/VALIDATION.md)
 
@@ -13,10 +13,19 @@ This public repository stores AI-readable evidence extracted from a pinned snaps
 | Question | Where to look |
 |---|---|
 | Which claims were accepted and under what conditions? | [Registers](knowledge/REGISTER_INDEX.md), then the tracker, gates, claims and aliases. Check the actual data parts. |
-| What did the original report say? | [Sources](knowledge/SOURCE_INDEX.md), then the card and the part covering the page, slide or lines. Use the original for visual checks. |
-| What does the model assume? | [Workbooks](knowledge/MODEL_INDEX.md), then the sheet and cell ranges. Headers are in the first part for each sheet. Cached results may be stale. |
+| What did the original report say? | [Sources](knowledge/SOURCE_INDEX.md), then the card and the part covering the page, slide or lines. Open **View page** for charts and verify material figures in the original. |
+| What does the model assume? | [Workbooks](knowledge/MODEL_INDEX.md), then the sheet and cell ranges. Headers are in the first part for each sheet. Inspect **precedents** and **cache_check**. An agreement checks arithmetic against the supplied inputs. |
 | Where are the complete numbers? | [Datasets](knowledge/DATASET_INDEX.md). Card samples are previews. Every data part repeats the columns and gives the logical record range. |
 | Is the material current? | [Versions](knowledge/VERSION_REGISTER.md) and review decisions. Version order alone does not establish approval. |
+
+## Reading visual and interactive documents
+
+- **PDF** parts keep text, chart and image locations, approximate aligned rows and ruled tables together by page. Follow **View page** for a rendered image. Inspect labels, scales, footnotes and small print in the original. Treat OCR as a search aid.
+- **PowerPoint** parts preserve a slide’s shapes in stacking order, their locations and table structure. Use the suggested reading order as a guide. Verify relationships and visual emphasis in the source.
+- **Excel** rows retain the original value or formula and saved result. Follow direct cell and range references in **precedents**. A check can agree, differ, lack a cache, encounter a calculation error or be skipped. Inspect exceptions on the card. Only the original workbook and current underlying evidence can establish whether the inputs remain appropriate.
+- **HTML** parts include static content and supported embedded exhibit data. Match script numbers and zero-based item indices to the groups on the card. Browser filters and scripted calculations are outside the extraction.
+
+[Document checks](knowledge/indexes/readability.md) lists the evidence available for each complex document. [ChatGPT instructions](docs/CHATGPT.md) explain how to test access in your account.
 
 ## One-time setup
 

@@ -271,3 +271,69 @@ class Pipeline(unittest.TestCase):
         self.assertIn("Inputs!A1", (out / e["outputs"][1]).read_text())
         self.assertIn("Output!B2", (out / e["outputs"][2]).read_text())
         self.assertIn('"cached_unverified":"36"', (out / e["outputs"][2]).read_text())
+
+    def test_retrieval_rejects_missing_discovery_and_warnings(self):
+        from src.retrieval import inspect
+
+        manifest = self.run_build()
+        folder = self.tmp / "one"
+        entry = next(e for e in manifest["files"] if e["format"] == "html")
+        card = folder / entry["outputs"][0]
+        topic = next((folder / "indexes").glob("*-topics.md"))
+        for path, term in ((card, "Static text"), (topic, entry["id"])):
+            text = path.read_text()
+            path.write_text(text.replace(term, "gone"))
+            with self.assertRaises(Unsafe):
+                inspect(folder, manifest)
+            path.write_text(text)
+
+    def test_page_publication_link_and_corruption(self):
+        from reportlab.pdfgen.canvas import Canvas
+
+        from src.policy import encode, sha
+
+        c = Canvas(str(self.root / "release.pdf"))
+        c.drawString(100, 300, "Actual text")
+        c.showPage()
+        c.save()
+        manifest = self.run_build()
+        folder = self.tmp / "one"
+        entry = next(e for e in manifest["files"] if e["format"] == "pdf")
+        card = folder / entry["outputs"][0]
+        page = card.with_name("page-0001.png")
+        self.assertIn("[View page 1](page-0001.png)", card.read_text())
+        pack(folder, self.tmp / "ok.tar")
+        self.assertEqual(unpack(self.tmp / "ok.tar", self.tmp / "received"), manifest)
+        page.write_bytes(page.read_bytes() + b"hidden")
+        hashes = json.loads((folder / "FILES.json").read_text())
+        hashes[page.relative_to(folder).as_posix()] = sha(page.read_bytes())
+        (folder / "FILES.json").write_text(encode(hashes))
+        pack(folder, self.tmp / "bad.tar")
+        with self.assertRaises(Unsafe):
+            unpack(self.tmp / "bad.tar", self.tmp / "rejected")
+
+    def test_hash_bound_visual_companion(self):
+        from reportlab.pdfgen.canvas import Canvas
+
+        name = "brief.pdf"
+        c = Canvas(str(self.root / name))
+        c.drawString(40, 700, "Review")
+        c.showPage()
+        c.save()
+        self.put("review.md", "Signed amount")
+        hashes = inventory(self.root)
+        rule = {
+            "sha256": hashes[name],
+            "evidence": "review.md",
+            "evidence_sha256": hashes["review.md"],
+            "notice": "Verify signs",
+        }
+        with patch.dict(CONFIG["visual_companions"], {name: rule}):
+            for changed, folder in enumerate(("first", "second")):
+                if changed:
+                    self.put("review.md", "Different data")
+                m = self.run_build(folder)
+                entry = next(e for e in m["files"] if e["path"] == name)
+                text = (self.tmp / folder / entry["outputs"][1]).read_text()
+                self.assertEqual("Verify signs" in text, not changed)
+                self.assertEqual("companion review](" in text, not changed)
