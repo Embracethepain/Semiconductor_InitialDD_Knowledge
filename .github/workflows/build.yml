@@ -1,0 +1,96 @@
+name: Build Research Knowledge Base
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Operation
+        type: choice
+        required: true
+        default: Build and publish
+        options:
+          - Build and publish
+          - Validate only
+permissions: {}
+concurrency:
+  group: semiconductor-knowledge-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'Embracethepain/Semiconductor_InitialDD_Knowledge' &&
+      github.repository_id == '1505964379' && github.event.repository.private == false &&
+      github.event.repository.default_branch == 'main' && github.ref == 'refs/heads/main' &&
+      (inputs.mode == 'Validate only' || inputs.mode == 'Build and publish')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    outputs:
+      digest: ${{ steps.verify.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Confirm live destination identity and clean checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B -m src.publish guard
+      - name: Pin and verify anonymous public source
+        run: python3 -B -m src.acquire "$RUNNER_TEMP/snapshot"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Fetch hash-locked Linux wheels and test publication boundaries
+        run: |
+          python -m pip download --only-binary=:all: --require-hashes -r requirements.txt -d "$RUNNER_TEMP/wheels"
+          python -B -m unittest -v tests.test_publish
+      - name: Test readers and build in an offline container
+        run: bash src/offline.sh "$RUNNER_TEMP"
+      - id: verify
+        name: Independently verify sealed output and reconcile source
+        run: python -B -m src.verify "$RUNNER_TEMP/out/knowledge.tar" "$RUNNER_TEMP/snapshot/snapshot.json"
+      - if: inputs.mode == 'Build and publish'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: validated-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/catalog.json
+          retention-days: 1
+          if-no-files-found: error
+      - if: inputs.mode == 'Validate only'
+        run: echo 'Validate only completed. Nothing published.' >> "$GITHUB_STEP_SUMMARY"
+      - if: failure()
+        run: echo 'Build failed. Previous snapshot retained. Review the failing step and README before retrying.' >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: build
+    if: >-
+      inputs.mode == 'Build and publish' &&
+      github.repository == 'Embracethepain/Semiconductor_InitialDD_Knowledge' &&
+      github.repository_id == '1505964379' && github.event.repository.private == false &&
+      github.event.repository.default_branch == 'main' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: validated-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/transfer
+          digest-mismatch: error
+      - id: prepare
+        name: Verify artifact and prepare an isolated commit without credentials
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.digest }}
+        run: python3 -B -m src.publish prepare "$RUNNER_TEMP/transfer/catalog.json"
+      - name: Recheck public destination and fast-forward only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREPARED_HEAD: ${{ steps.prepare.outputs.head }}
+        run: python3 -B -m src.publish publish
+      - if: failure()
+        run: echo 'Publication unconfirmed. Check main and rules. If main advanced, start a new run. Never weaken protections.' >> "$GITHUB_STEP_SUMMARY"
