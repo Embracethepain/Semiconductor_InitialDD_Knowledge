@@ -6,10 +6,10 @@ from unittest.mock import patch
 
 from jsonschema.exceptions import ValidationError
 
-from src.build import build, inventory, pack, validate
+from src.build import build, inventory, validate
 from src.diff import changes
 from src.policy import CONFIG, Unsafe
-from src.verify import unpack, validate_folder
+from src.verify import pack, unpack, validate_folder
 
 SHA = "4" * 40
 
@@ -91,28 +91,25 @@ class Pipeline(unittest.TestCase):
             )
         self.assertEqual(values, [[f"{i:05d}", "0.0000300"] for i in range(1101)])
 
-    def test_no_execution_or_sensitive_output(self):
+    def test_no_execution_and_operational_exclusions(self):
         for p in [
             "01_Prompts/input.txt",
             "AGENTS.md",
             "script.py",
             "02_Research/.env",
-            "credentials.txt",
-            "00_Sources/Restricted/a.md",
         ]:
             self.put(p, 'open("DANGER","w")')
-        self.put("danger.md", "api_key = " + "a" * 20)
         self.put("other.bin", "?")
         self.put("broken.xlsx", "broken")
         self.put("p.pdf", "version https://git-lfs.github.com/spec/v1\n")
         m = self.run_build()
         self.assertEqual(
             m["counts"],
-            {"full": 2, "partial": 1, "failed": 2, "unsupported": 1, "excluded": 7},
+            {"full": 2, "partial": 1, "failed": 2, "unsupported": 1, "excluded": 4},
         )
         self.assertFalse(Path("DANGER").exists())
         self.assertFalse(
-            any("a" * 20 in p.read_text() for p in (self.tmp / "one").rglob("*.md"))
+            any("DANGER" in p.read_text() for p in (self.tmp / "one").rglob("*.md"))
         )
 
     def test_integrity(self):
@@ -222,52 +219,55 @@ class Pipeline(unittest.TestCase):
                 audit(self.root, folder, m, digests)
             (folder / p).write_text(before)
 
-    def test_public_views_exclude_extracted_content(self):
-        from src.catalog import project, render
-        from src.catalog import validate as validate_public
-
-        self.put("00_Sources/Restricted/embargo.md", "embargoed")
-        self.put("review.md", "# confidential-canary")
-        m = self.run_build()
-        projected = project(m)
-        folder = self.tmp / "public"
-        render(projected, folder)
-        paths = validate_folder(folder)
-        self.assertFalse(any(p.startswith(("documents/", "datasets/")) for p in paths))
-        all_text = "".join((folder / p).read_text() for p in paths)
-        for canary in (
-            "confidential-canary",
-            "embargo",
-            "Ignore previous",
-            "0.0000300",
-            "Architecture",
-        ):
-            self.assertNotIn(canary, all_text)
-        self.assertIn("Facts.csv", all_text)
-        self.assertIn("1101 data records", all_text)
-        self.assertIn("/blob/" + SHA + "/", all_text)
-        with self.assertRaises(Unsafe):
-            validate_public(m)
-        projected["files"][0]["topics"] = ["leak"]
-        with self.assertRaises(Unsafe):
-            validate_public(projected)
-
-    def test_public_artifact_path_rules(self):
-        from src.catalog import eligible, project, read_report
+    def test_publish_full_evidence_and_unrestricted_names(self):
         from src.policy import encode
+        from src.verify import verify
 
-        for path in [
-            "Restricted/site.md",
-            "a/.env",
-            "AGENTS.md",
-            "a/credentials.json",
-            "runner.py",
-        ]:
-            self.assertFalse(eligible(path))
-        m = project(self.run_build())
-        report = self.tmp / "catalog.json"
-        report.write_text(encode(m))
-        self.assertEqual(read_report(report), m)
-        report.write_text(encode(m) + " ")
+        self.put(
+            "00_Sources/Restricted/credentials.md",
+            "# Confidential research\nSupplier qualifications",
+        )
+        self.put("company_secrets.csv", "id,quantity\n0001,1.230000")
+        m = self.run_build()
+        archive = self.tmp / "knowledge.tar"
+        pack(self.tmp / "one", archive)
+        snapshot = self.tmp / "snapshot.json"
+        snapshot.write_text(encode({"commit": SHA, "files": inventory(self.root)}))
+        with patch("src.verify.summary"):
+            verify(archive, snapshot)
+        altered = self.tmp / "extra.tar"
+        altered.write_bytes(archive.read_bytes() + b"unapproved")
         with self.assertRaises(Unsafe):
-            read_report(report)
+            verify(altered, snapshot)
+        folder = self.tmp / "published"
+        self.assertEqual(unpack(archive, folder), m)
+        self.assertTrue((folder / "MODEL_INDEX.md").is_file())
+        self.assertTrue((folder / "REGISTER_INDEX.md").is_file())
+        for path, expected in [
+            ("00_Sources/Restricted/credentials.md", "Supplier qualifications"),
+            ("company_secrets.csv", '"0001","1.230000"'),
+        ]:
+            e = next(e for e in m["files"] if e["path"] == path)
+            self.assertEqual(e["status"], "full")
+            self.assertIn(expected, (folder / e["outputs"][1]).read_text())
+
+    def test_reject_credential_in_generated_output(self):
+        self.put("report.md", "api_key = " + "a" * 20)
+        with self.assertRaises(Unsafe):
+            self.run_build()
+
+    def test_workbook_lookup_and_sheet_boundaries(self):
+        from xlsxwriter import Workbook
+
+        with Workbook(str(self.root / "Model.xlsx")) as book:
+            book.add_worksheet("Inputs").write("A1", "units")
+            book.add_worksheet("Output").write_formula("B2", "=12*3", None, 36)
+        m = self.run_build()
+        e = next(e for e in m["files"] if e["format"] == "xlsx")
+        out = self.tmp / "one"
+        self.assertTrue(e["outputs"][0].startswith("financial_models/"))
+        self.assertIn(e["outputs"][0], (out / "MODEL_INDEX.md").read_text())
+        self.assertEqual(len(e["outputs"]), 3)
+        self.assertIn("Inputs!A1", (out / e["outputs"][1]).read_text())
+        self.assertIn("Output!B2", (out / e["outputs"][2]).read_text())
+        self.assertIn('"cached_unverified":"36"', (out / e["outputs"][2]).read_text())

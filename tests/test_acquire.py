@@ -154,3 +154,24 @@ class Source(unittest.TestCase):
         self.assertTrue(
             permalink(SHA, "a b/汉#%.md").endswith("/a%20b/%E6%B1%89%23%25.md")
         )
+
+    def test_only_transient_server_errors_retry(self):
+        from urllib.error import HTTPError
+
+        with (
+            patch("urllib.request.build_opener") as client,
+            patch("src.acquire.time.sleep") as delay,
+        ):
+            call = client.return_value.open
+            call.side_effect = [
+                HTTPError(acquire.API, 503, "unavailable", {}, None),
+                Mock(status=200, url=acquire.API, headers={}),
+            ]
+            acquire.get(acquire.API)
+            self.assertEqual(call.call_count, 2)
+            self.assertEqual(call.call_args_list[0], call.call_args_list[1])
+            delay.assert_called_once()
+            call.side_effect = HTTPError(acquire.API, 403, "forbidden", {}, None)
+            with self.assertRaises(HTTPError):
+                acquire.get(acquire.API)
+            self.assertEqual(call.call_count, 3)

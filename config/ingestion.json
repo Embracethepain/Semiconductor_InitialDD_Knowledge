@@ -55,10 +55,8 @@
     "AGENTS.md",
     "node_modules",
     "__pycache__",
-    "Restricted",
     "THREAD_WORKFLOW.md"
   ],
-  "sensitive": "(?i)(^|/)(\\.env.*|\\.ssh|id_(rsa|ed25519).*|[^/]*(credentials|passwords|private[_-]?key|secrets?)[^/]*|[^/]+\\.(pem|key|pfx|p12|kdbx|keystore))($|/)",
   "version": "(?i)(?<![a-z0-9])v[0-9]+(?:\\.[0-9]+)*",
   "historical": [
     "History",

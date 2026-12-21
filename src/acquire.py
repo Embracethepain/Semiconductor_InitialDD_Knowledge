@@ -7,6 +7,8 @@ import os
 import sys
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -26,7 +28,19 @@ def get(url):
     req = urllib.request.Request(
         url, method="GET", headers={"User-Agent": "research-inventory/1"}
     )
-    r = client.open(req, timeout=90)
+    for attempt in range(3):
+        try:
+            r = client.open(req, timeout=90)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code not in (500, 502, 503, 504) or attempt == 2:
+                raise
+            error.close()
+            time.sleep(3 * (2**attempt))
+        except (TimeoutError, ConnectionResetError):
+            if attempt == 2:
+                raise
+            time.sleep(3 * (2**attempt))
     require(
         r.status == 200 and r.url == url and "X-OAuth-Client-Id" not in r.headers,
         "Unexpected authenticated or redirected response",
@@ -150,6 +164,16 @@ if __name__ == "__main__":
     os.environ.clear()
     try:
         acquire(Path(sys.argv[1]))
+    except urllib.error.HTTPError as exc:
+        quota = exc.code == 429 or exc.headers.get("X-RateLimit-Remaining") == "0"
+        reason = (
+            "Anonymous API quota exhausted. Wait for reset and start a fresh run."
+            if quota
+            else f"Public source returned HTTP {exc.code}. Verify visibility and GitHub availability."
+        )
+        raise SystemExit(
+            "::error::" + reason + " Never supply a source credential."
+        ) from exc
     except Exception as exc:
         raise SystemExit(
             f"Anonymous acquisition failed ({type(exc).__name__}). Check public main, identity, API quota, archive integrity and limits. Never add credentials."

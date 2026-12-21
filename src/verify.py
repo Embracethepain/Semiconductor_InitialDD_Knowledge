@@ -1,6 +1,7 @@
 """Verify inert artifact bytes again outside the parser container and before publication."""
 
 import hashlib
+import io
 import json
 import os
 import re
@@ -11,13 +12,14 @@ from collections import Counter
 from pathlib import Path
 
 from .policy import (
+    CONFIG,
     MARKER,
     SECRET,
     SOURCE,
     STATUSES,
     VERSION,
     commit_ok,
-    encode,
+    extract_folder,
     fingerprint,
     implementation,
     outputs_ok,
@@ -57,6 +59,17 @@ def bundle_digest(file):
     )
     with file.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def pack(root, dest):
+    with tarfile.open(dest, "x", format=tarfile.USTAR_FORMAT) as tar:
+        for path in sorted(root.rglob("*")):
+            if path.is_dir():
+                continue
+            data = path.read_bytes()
+            info = tarfile.TarInfo(path.relative_to(root).as_posix())
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
 
 
 def unpack(file, root):
@@ -103,6 +116,8 @@ def unpack(file, root):
         "START_HERE.md",
         "SOURCE_INDEX.md",
         "DATASET_INDEX.md",
+        "MODEL_INDEX.md",
+        "REGISTER_INDEX.md",
         "TOPIC_INDEX.md",
         "VERSION_REGISTER.md",
         "EXTRACTION_REPORT.md",
@@ -122,6 +137,23 @@ def unpack(file, root):
             bool(e["outputs"]) == (e["status"] in ("full", "partial")),
             "Status inconsistent",
         )
+        if e["outputs"]:
+            folder = extract_folder(e)
+            parts = [folder + "/card.md"] + [
+                f"{folder}/part-{i:04d}.md" for i in range(1, len(e["outputs"]))
+            ]
+            path = Path(e["path"])
+            require(
+                e["outputs"] == parts
+                and e["format"] in CONFIG["formats"]
+                and e["format"] == path.suffix[1:].lower()
+                and not any(
+                    part.startswith(".")
+                    or part.casefold() in {v.casefold() for v in CONFIG["exclude"]}
+                    for part in path.parts
+                ),
+                "Unexpected publication mapping",
+            )
         for p in e["outputs"]:
             require(
                 p in paths and p not in required and ("-" + e["id"] + "/") in p,
@@ -155,31 +187,25 @@ def summary(line):
 
 
 def verify(file, snapshot):
-    bundle_digest(file)
+    digest = bundle_digest(file)
     with tempfile.TemporaryDirectory() as tmp:
-        m = unpack(file, Path(tmp) / "knowledge")
+        tree = Path(tmp) / "knowledge"
+        m = unpack(file, tree)
+        # Reject uninspected bytes in trailing blocks, tar headers or padding before upload.
+        rebuilt = Path(tmp) / "canonical.tar"
+        pack(tree, rebuilt)
+        require(bundle_digest(rebuilt) == digest, "Noncanonical publication archive")
     expected = json.loads(snapshot.read_text())
     require(
         expected["commit"] == m["commit"]
         and expected["files"] == {e["path"]: e["sha256"] for e in m["files"]},
         "Source inventory mismatch",
     )
-    from .catalog import project, render
     from .diff import changes
-
-    public = project(m)
-    with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp) / "knowledge"
-        render(public, root)
-        validate_folder(root)
-    report = snapshot.parent.parent / "catalog.json"
-    with report.open("xb") as f:
-        f.write(encode(public).encode())
-    digest = bundle_digest(report)
 
     previous = Path("knowledge/MANIFEST.json")
     old = json.loads(previous.read_text())["files"] if previous.exists() else []
-    delta = changes(old, public["files"])
+    delta = changes(old, m["files"])
     summary(
         f"### Validated {len(m['files'])} source files at `{m['commit']}`\n\n"
         + " · ".join(f"{s} **{m['counts'][s]}**" for s in STATUSES)
